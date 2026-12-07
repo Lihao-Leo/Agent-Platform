@@ -72,7 +72,7 @@ export default function LoginPage() {
       <div className="login-card">
         <div className="login-brand">
           <span className="portal-mark">S</span>
-          <b>AgentGate 用户中心</b>
+          <b>Agent Platform 用户中心</b>
           <span className="login-sub">点数充值 · APIKey 管理 · 执行查询</span>
         </div>
         <div className="login-field">

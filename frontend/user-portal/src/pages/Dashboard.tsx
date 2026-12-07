@@ -27,7 +27,7 @@ export default function DashboardPage() {
   return (
     <div>
       <div className="crumb">工作台</div>
-      <h1 className="title">欢迎使用 AgentGate</h1>
+      <h1 className="title">欢迎使用 Agent Platform</h1>
       <p className="subtitle">统一 Skill 执行平台的用户侧入口</p>
 
       {!ready && (

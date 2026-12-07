@@ -1,8 +1,8 @@
-> **AgentGate 平台技术方案**（内部立项名「Skill 执行平台」；v7.0 与代码实现逐节对齐）
+> **Agent Platform 平台技术方案**（内部立项名「Skill 执行平台」；v7.0 与代码实现逐节对齐）
 > 
-> **V3.2 更名注记**：平台品牌已由 SkillGate 更名为 **AgentGate**（企业级智能体管理平台）；代码坐标（`com.skill.platform` 包名、`skill_*` 表名、Maven artifactId）保持不变，逐步迁移。
+> **V3.2 更名注记**：平台品牌已由 SkillGate 更名为 **Agent Platform**（企业级智能体管理平台）；代码坐标（`com.skill.platform` 包名、`skill_*` 表名、Maven artifactId）保持不变，逐步迁移。
 >
-> **V3.7 架构注记**：智能体管理平台增量技术方案（Agent 目录 / 画布编排 / MCP 注册 / 对话 / 评测 / 治理）见 [`ARCHITECTURE-AGENTGATE.md`](ARCHITECTURE-AGENTGATE.md)（v8.0，覆盖 V3.0~V3.7 全部新增能力）。
+> **V3.7 架构注记**：智能体管理平台增量技术方案（Agent 目录 / 画布编排 / MCP 注册 / 对话 / 评测 / 治理）见 [`ARCHITECTURE-AGENT-PLATFORM-V3.md`](ARCHITECTURE-AGENT-PLATFORM-V3.md)（v8.0，覆盖 V3.0~V3.7 全部新增能力）。
 
 # Skill 执行平台\-技术方案
 
@@ -50,9 +50,9 @@
 
 ### 3\.1 接入与管理服务（skill\-gateway，Java）
 
-> ⚠️ 下图为 v7.0 Skill 执行平台架构，**不包含 V3.0~V3.7 新增模块**（Agent 目录 / 画布编排 / MCP 注册中心 / 对话 / 评测 / 治理）；最新架构见 [ARCHITECTURE-AGENTGATE.md](ARCHITECTURE-AGENTGATE.md) §3 与 [Mermaid 架构图](images/diagrams.md)。
+> ⚠️ 下图为 v7.0 Skill 执行平台架构，**不包含 V3.0~V3.7 新增模块**（Agent 目录 / 画布编排 / MCP 注册中心 / 对话 / 评测 / 治理）；最新架构见 [ARCHITECTURE-AGENT-PLATFORM-V3.md](ARCHITECTURE-AGENT-PLATFORM-V3.md) §3 与 [Mermaid 架构图](images/diagrams.md)。
 >
-> ![AgentGate 整体架构（V3.0–V3.7）](images/architecture-v3.svg)
+> ![Agent Platform 整体架构（V3.0–V3.7）](images/architecture-v3.svg)
 
 > 📊 整体架构图（可编辑画板，已按 v6\.1 重绘：结果双通道，无 sync）
 > 

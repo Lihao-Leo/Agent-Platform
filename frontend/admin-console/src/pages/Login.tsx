@@ -68,7 +68,7 @@ export default function LoginPage() {
           >
             <ClusterOutlined />
           </span>
-          <b style={{ fontSize: 18 }}>AgentGate 管理后台</b>
+          <b style={{ fontSize: 18 }}>Agent Platform 管理后台</b>
           <span style={{ color: 'var(--ant-color-text-tertiary)', fontSize: 12.5 }}>
             企业级智能体管理平台
           </span>

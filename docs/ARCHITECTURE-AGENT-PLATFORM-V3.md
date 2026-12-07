@@ -1,18 +1,18 @@
-> **AgentGate 企业级智能体管理平台——技术方案**（v8.0 · 基于 v7.0 Skill 执行平台增量演进 · 与代码实现逐节对齐）
+> **Agent Platform 企业级智能体管理平台——技术方案**（v8.0 · 基于 v7.0 Skill 执行平台增量演进 · 与代码实现逐节对齐）
 >
-> **V3.2 更名注记**：平台品牌已由 SkillGate 更名为 **AgentGate**（企业级智能体管理平台）；代码坐标（`com.skill.platform` 包名、`skill_*` 表名、Maven artifactId）保持不变，逐步迁移。
+> **V3.2 更名注记**：平台品牌已由 SkillGate 更名为 **Agent Platform**（企业级智能体管理平台）；代码坐标（`com.skill.platform` 包名、`skill_*` 表名、Maven artifactId）保持不变，逐步迁移。
 >
 > **阅读指南**：本文档为 **V3.0~V3.7 增量技术方案**，覆盖智能体管理平台全部新增能力；原 Skill 执行平台的基础能力（沙箱执行 / 计费闭环 / 多租户限流 / 模型网关回退链 / 双通道结果获取）见 [`ARCHITECTURE.md`](ARCHITECTURE.md)（v7.0，不变）。两份文档互补，不互相替代。
 
-# AgentGate 企业级智能体管理平台\-技术方案
+# Agent Platform 企业级智能体管理平台\-技术方案
 
 |项|内容|
 |---|---|
 |版本|v8\.0（V3\.0~V3\.7 全能力合版 · 190 后端测试 + 28 前端测试 + 5 套 E2E · 生产级）|
 |日期|2026\-12\-07|
 |核心模型|**Agent = 一等公民**（目录与治理实体，双运行时）；Skill = 执行资产（SANDBOX 绑定包 / REMOTE\_MCP 业务自持）；画布 = Agent Pipeline Composer（编 Agent 间的胶水，不是低代码 IDE）|
-|平台定位|**AI Runtime & Governance**——Nacos 管资产注册发现，AgentGate 管执行 / 治理 / 编排 / 观测 / 计费|
-|品牌|AgentGate（原 SkillGate；代码坐标 `com.skill.platform` / `skill_*` 表名逐步迁移）|
+|平台定位|**AI Runtime & Governance**——Nacos 管资产注册发现，Agent Platform 管执行 / 治理 / 编排 / 观测 / 计费|
+|品牌|Agent Platform（原 SkillGate；代码坐标 `com.skill.platform` / `skill_*` 表名逐步迁移）|
 
 ## 1\. 项目背景
 
@@ -24,7 +24,7 @@
 4. **对话会话**——会话态 Agent API（多轮上下文 + SSE 流式）
 5. **评测体系**——数据集 / 回归 / LLM\-as\-judge / 发布门禁
 6. **治理纵深**——审计日志 / 熔断器 / 三层配额链
-7. **Nacos AI Registry 集成**——Nacos 管资产注册发现，AgentGate 管执行治理
+7. **Nacos AI Registry 集成**——Nacos 管资产注册发现，Agent Platform 管执行治理
 
 ## 2\. 设计原则
 
@@ -42,7 +42,7 @@
 
 14. **评测驱动发布**：Agent 版本发布前须通过绑定评测集的回归测试（gate\_enabled），未达标拒绝发布
 
-15. **Nacos 管注册，AgentGate 管运行**：Nacos AI Registry 存资产元数据（Skill / Agent / Prompt / MCP），AgentGate 消费这些资产并执行 / 治理 / 观测——互补不竞争
+15. **Nacos 管注册，Agent Platform 管运行**：Nacos AI Registry 存资产元数据（Skill / Agent / Prompt / MCP），Agent Platform 消费这些资产并执行 / 治理 / 观测——互补不竞争
 
 ## 3\. 系统分层架构
 
@@ -51,13 +51,13 @@
 ```
 [整体架构图](images/architecture-v3.svg)
 
-┌─────────────────── AgentGate 管理后台（React 18 + AntD 5）───────────────────┐
+┌─────────────────── Agent Platform 管理后台（React 18 + AntD 5）───────────────────┐
 │  总览 · 执行监控 · Agent 管理 · 画布编排 · 会话记录 · 评测中心                │
 │  MCP 注册中心 · Skill 管理 · 模型网关 · 消耗看板 · 审计日志 · 系统配置         │
 └──────────────────────────────┬─────────────────────────────────────────────┘
                                │ JWT (管理面) / HMAC (业务面)
 ┌──────────────────────────────▼─────────────────────────────────────────────┐
-│                    AgentGate Gateway（Java 17 · Spring Boot 3.2）            │
+│                    Agent Platform Gateway（Java 17 · Spring Boot 3.2）            │
 │                                                                            │
 │  ┌─ Agent 目录层 ──────────────────────────────────────────────────────┐   │
 │  │  双运行时（SANDBOX / REMOTE_MCP）· 能力标签 · SLA · 成本标签          │   │

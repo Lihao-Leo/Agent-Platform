@@ -1,12 +1,12 @@
-# AgentGate — 企业级智能体管理平台
+# Agent Platform — 企业级智能体管理平台
 
 **AI Runtime & Governance**：Agent 目录（双运行时）· 画布编排 · MCP 注册中心 · 对话会话 · 评测体系 · 治理纵深 · 模型网关 · 计费闭环 · 可观测
 
-> **Agent = 治理一等公民（双运行时）**，Skill = 执行资产（SANDBOX 绑定包 / REMOTE_MCP 业务自持）——目录层与执行管线解耦，复杂 Agent 留在业务服务自持，平台只管目录 / 路由 / 治理 / 观测。与 Nacos AI Registry 互补不竞争（Nacos 管资产注册发现，AgentGate 管执行治理）。
+> **Agent = 治理一等公民（双运行时）**，Skill = 执行资产（SANDBOX 绑定包 / REMOTE_MCP 业务自持）——目录层与执行管线解耦，复杂 Agent 留在业务服务自持，平台只管目录 / 路由 / 治理 / 观测。与 Nacos AI Registry 互补不竞争（Nacos 管资产注册发现，Agent Platform 管执行治理）。
 >
 > 技术方案：[`docs/ARCHITECTURE-AGENTGATE.md`](docs/ARCHITECTURE-AGENTGATE.md)（v8.0）· 架构图：[`docs/images/diagrams.md`](docs/images/diagrams.md)（Mermaid）
 
-![AgentGate 整体架构（V3.0–V3.7）](docs/images/architecture-v3.svg)
+![Agent Platform 整体架构（V3.0–V3.7）](docs/images/architecture-v3.svg)
 
 ## 核心特性
 
@@ -59,7 +59,7 @@
 
 ## 架构总览
 
-![AgentGate 整体架构（V3.0–V3.7）](docs/images/architecture-v3.svg)
+![Agent Platform 整体架构（V3.0–V3.7）](docs/images/architecture-v3.svg)
 
 > 详细 Mermaid 架构图（执行链路 / 画布流程 / MCP 代理 / SSE 协议 / 评测门禁 / Nacos 集成）见 [`docs/images/diagrams.md`](docs/images/diagrams.md)。
 >
@@ -117,7 +117,7 @@ cd frontend/user-portal   && npm i && npm run dev
 ## 目录结构
 
 ```
-AgentGate/
+Agent Platform/
 ├── ai-gateway/           # 统一接入网关（Java 17 · Spring Boot 3.2）
 ├── billing-service/      # 计费服务（Java，独立部署独立库）
 ├── skill-worker/         # 沙箱执行编排（Python 3.12）

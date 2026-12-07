@@ -20,8 +20,8 @@ import java.util.concurrent.atomic.AtomicLong;
 /**
  * Nacos AI Registry 同步适配器（V3.7）。
  *
- * <p>定位：AgentGate = AI Runtime（执行治理），Nacos = AI Asset Registry（注册发现）。
- * AgentGate 的 Skill/Agent/MCP 数据变更时，异步同步元数据到 Nacos Config Center
+ * <p>定位：Agent Platform = AI Runtime（执行治理），Nacos = AI Asset Registry（注册发现）。
+ * Agent Platform 的 Skill/Agent/MCP 数据变更时，异步同步元数据到 Nacos Config Center
  * （独立 namespace AGENTGATE_AI），让 Nacos 控制台可见、其他微服务可订阅。
  *
  * <p>同步是 fire-and-forget：失败只记日志，不阻塞主链路（注册/审核照常完成）。
@@ -80,7 +80,7 @@ public class NacosAiSyncService {
         String content = String.format(
                 "{\"agentCode\":\"%s\",\"name\":\"%s\",\"description\":\"%s\","
                 + "\"visibility\":\"%s\",\"defaultVersion\":\"%s\","
-                + "\"syncSource\":\"AgentGate\",\"syncedAt\":\"%s\"}",
+                + "\"syncSource\":\"Agent Platform\",\"syncedAt\":\"%s\"}",
                 j(agent.getAgentCode()), j(agent.getName()),
                 j(agent.getDescription()), j(agent.getVisibility()),
                 j(agent.getDefaultVersion()),
@@ -96,7 +96,7 @@ public class NacosAiSyncService {
                 "{\"skillCode\":\"%s\",\"name\":\"%s\",\"kind\":\"%s\","
                 + "\"visibility\":\"%s\",\"defaultVersion\":\"%s\","
                 + "\"pricingConfig\":%s,"
-                + "\"syncSource\":\"AgentGate\",\"syncedAt\":\"%s\"}",
+                + "\"syncSource\":\"Agent Platform\",\"syncedAt\":\"%s\"}",
                 j(skill.getSkillCode()), j(skill.getName()),
                 j(skill.getKind()), j(skill.getVisibility()),
                 j(skill.getDefaultVersion()),
@@ -113,7 +113,7 @@ public class NacosAiSyncService {
                 "{\"serverCode\":\"%s\",\"name\":\"%s\",\"description\":\"%s\","
                 + "\"endpointOverride\":\"%s\",\"nacosServiceName\":\"%s\","
                 + "\"status\":%d,\"healthStatus\":\"%s\","
-                + "\"syncSource\":\"AgentGate\",\"syncedAt\":\"%s\"}",
+                + "\"syncSource\":\"Agent Platform\",\"syncedAt\":\"%s\"}",
                 j(server.getServerCode()), j(server.getName()),
                 j(server.getDescription()),
                 j(server.getEndpointOverride()), j(server.getNacosServiceName()),

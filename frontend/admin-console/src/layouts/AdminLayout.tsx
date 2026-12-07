@@ -100,7 +100,7 @@ export default function AdminLayout() {
       layout="mix"
       fixedHeader
       siderWidth={190}
-      title="AgentGate"
+      title="Agent Platform"
       logo={
         <div
           style={{
@@ -118,7 +118,7 @@ export default function AdminLayout() {
       menuItemRender={(item, dom) => (item.path ? <Link to={item.path}>{dom}</Link> : dom)}
       headerContentRender={() => (
         <span style={{ color: 'var(--ant-color-text-tertiary)', fontSize: 13 }}>
-          企业级智能体管理平台 · 管理后台
+          Agent Platform · 企业级智能体管理平台
           <span
             style={{
               marginLeft: 10, background: 'var(--ant-color-success-bg, #e8f8ee)',

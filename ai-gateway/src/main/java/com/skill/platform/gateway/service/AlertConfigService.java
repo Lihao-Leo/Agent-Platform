@@ -88,7 +88,7 @@ public class AlertConfigService {
             }
             payload.put("msg_type", "text");
             payload.put("content", Map.of("text",
-                    "✅ SkillGate 告警配置测试消息\n通道连通成功，长跑/失败/token 超限告警将发送到本群。"));
+                    "✅ Agent Platform 告警配置测试消息\n通道连通成功，长跑/失败/token 超限告警将发送到本群。"));
 
             HttpResponse<byte[]> response = http.send(
                     HttpRequest.newBuilder(URI.create(config.webhookUrl()))

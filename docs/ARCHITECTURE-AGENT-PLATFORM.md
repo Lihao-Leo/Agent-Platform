@@ -1,6 +1,6 @@
 > **⚠️ 本文档已合入 ARCHITECTURE-AGENTGATE.md（v8.0）**。以下内容保留作为路线图决策记录，最新技术方案见 ARCHITECTURE-AGENTGATE.md。
 
-# AgentGate Agent 平台总体改造方案（V3.0 起）
+# Agent Platform Agent 平台总体改造方案（V3.0 起）
 
 > **定位**：本文档是「企业级智能体管理平台」改造的总体设计与阶段路线图，与
 > [`ARCHITECTURE.md`](ARCHITECTURE.md)（Skill 执行平台技术方案）**并存互引、增量演进**——
@@ -238,10 +238,10 @@ UI 2.0：自定义节点卡片（图标芯片+副标题+状态徽标+hover删除
 
 ### Nacos AI Registry 集成（✅ V3.7 落地，注册发现层交给 Nacos）
 
-**架构定位**：AgentGate = AI Runtime（执行治理），Nacos = AI Asset Registry（注册发现）。
+**架构定位**：Agent Platform = AI Runtime（执行治理），Nacos = AI Asset Registry（注册发现）。
 
 - Nacos 3.x AI Registry 管"有什么 AI 资产、什么版本、谁建的"（Skill/Agent/Prompt/MCP 元数据存储与发现）
-- AgentGate 管"怎么运行、怎么治理、怎么观测"（沙箱执行/计费/编排/评测/审计/熔断/配额）
+- Agent Platform 管"怎么运行、怎么治理、怎么观测"（沙箱执行/计费/编排/评测/审计/熔断/配额）
 
 **集成实现**：`NacosAiSyncService`（fire-and-forget，异步不阻塞主链路）
 - Agent/Skill/MCP 数据变更时自动同步元数据到 Nacos Config Center（namespace AGENTGATE_AI）
@@ -249,7 +249,7 @@ UI 2.0：自定义节点卡片（图标芯片+副标题+状态徽标+hover删除
 - 使用 Nacos Config API（nacos-client 2.4.3 已有），DataId 命名 `agent:{tenant}:{code}` / `skill:{tenant}:{code}` / `mcp:{code}`
 - 同步计数与错误计数可观测（`syncCount()` / `syncErrors()`）
 
-**不重复的部分**：AgentGate 的执行运行时（沙箱/计费/熔断/配额）、编排画布、对话评测、审计——这些是 Nacos 永远不会做的事。
+**不重复的部分**：Agent Platform 的执行运行时（沙箱/计费/熔断/配额）、编排画布、对话评测、审计——这些是 Nacos 永远不会做的事。
 
 ## 10. 阶段路线图
 
