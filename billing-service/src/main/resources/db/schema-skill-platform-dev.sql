@@ -1,5 +1,5 @@
 -- =====================================================================
--- dev 单库联调：skill_platform 表（与 skill-gateway/src/main/resources/db/
+-- dev 单库联调：skill_platform 表（与 ai-gateway/src/main/resources/db/
 -- schema-skill-platform.sql 保持同源同步；生产分库时本文件不参与 prod init）
 -- =====================================================================
 
@@ -51,6 +51,9 @@ CREATE TABLE IF NOT EXISTS `execution` (
     `tenant_id`         VARCHAR(64)   NOT NULL COMMENT '租户标识',
     `skill_code`        VARCHAR(128)  NOT NULL COMMENT '执行的 Skill 编码',
     `skill_version`     VARCHAR(32)   NOT NULL COMMENT '实际解析使用的版本号',
+    `agent_code`        VARCHAR(128)  NULL    COMMENT '经 Agent 入口执行的编码（直连 /execute 为 NULL；V3.0 Agent 目录层）',
+    `agent_version`     VARCHAR(32)   NULL    COMMENT '实际解析使用的 Agent 版本',
+    `agent_id`          BIGINT        NULL    COMMENT '关联 agent.id（重试按绑定精确解析用）',
     `package_sha256`    CHAR(64)      NOT NULL COMMENT 'Skill 包 SHA-256，复现锚点之一',
     `sandbox_digest`    VARCHAR(64)   NULL    COMMENT '沙箱镜像 digest，复现锚点之二',
     `input_ref`         VARCHAR(1024) NULL    COMMENT '完整入参 JSON 的 OSS key',
@@ -79,7 +82,8 @@ CREATE TABLE IF NOT EXISTS `execution` (
     KEY `idx_tenant_status` (`tenant_id`, `status`),
     KEY `idx_app_key` (`app_key_id`, `created_at`),
     KEY `idx_status_started` (`status`, `started_at`),
-    KEY `idx_created` (`created_at`)
+    KEY `idx_created` (`created_at`),
+    KEY `idx_agent_created` (`agent_code`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='执行记录表：统一异步；idx_status_started 供看门狗扫描';
 
 CREATE TABLE IF NOT EXISTS `artifact` (

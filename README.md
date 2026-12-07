@@ -1,8 +1,10 @@
-# SkillGate — Skill 统一接入与执行平台
+# AgentGate — 企业级智能体管理平台
 
 用户将技能（Skill）上传到平台，外部调用方（服务端 / agent 平台）经统一网关发起调用，平台负责沙箱执行编排。**平台统一承担：鉴权限流 · 执行调度 · 沙箱隔离 · 计费结算 · 用量统计 · 可观测**。
 
-![SkillGate 整体架构](docs/images/architecture-overview.jpg)
+> **V3.0 起：Agent 成为一等公民**。Agent = 目录与治理实体（能力标签、版本、SLA、成本标签、按技能路由），Skill = 执行资产（agent_version 绑定 skill_code+version 作运行体）——目录层与执行管线解耦，worker 零改动。总体改造方案（8 层目标架构 + Phase 1~5 路线图）见 [`docs/ARCHITECTURE-AGENTGATE.md`](docs/ARCHITECTURE-AGENTGATE.md)。
+
+![AgentGate 整体架构](docs/images/architecture-overview.jpg)
 
 - **一次请求 = 一个 Skill = 一个 taskId**：统一异步，结果回调（HMAC 签名）/ 主动轮询双通道
 - **Skill 纯黑盒 + 沙箱隔离**：每任务独立 K8s Job（非 root / 只读根文件系统 / 出口受控），支持 CODE（`main.py`）与 AGENT（`SKILL.md`）两种包类型
@@ -36,6 +38,12 @@
 | 模块 | 能力 |
 |---|---|
 | **总览（首页）** | 运行健康 KPI（队列 / 成功率 / P99 / 告警）+ 消耗总览 KPI（30 天点数 / tokens / 调用 / 失败成本）+ 日消耗趋势 + Skill 排行 + 快捷入口 |
+| **Agent 管理（V3.0/V3.2）** | Agent 登记 / 版本登记（双运行时：**沙箱 Skill 包** 或 **远程 MCP 服务**——业务自持 + Nacos 注册发现，平台管目录/路由/观测）/ 审核发布流转 / 秒级回滚 / 上下架 / SLA 与成本标签 / 能力字典 / 路由打分测试 / 试运行 |
+| **画布编排（V3.1/V3.7）** | React Flow 可视化 DAG 画布（dagre 自动布局/自定义节点卡片/拖拽面板）· 7 种节点：START/END/**Agent**/**意图识别**/MCP 工具/**LLM 调用**/**代码**(Aviator) · 条件边自动路由（* 兜底）· 试运行实时点亮节点状态 · AI 生成编排 |
+| **MCP 注册中心（V3.3）** | MCP Server 业务级注册目录（端点/Nacos/凭据 AES/标签/健康探测）· tools/list 工具聚合缓存 · 画布 TOOL 节点直调 MCP 工具 · per-Agent 工具授权（未授权 403）· 内部代理端点（凭据永不下发包）|
+| **对话会话（V3.4）** | 对话型 Agent API（REMOTE_MCP 运行时）· 多轮上下文窗口注入 · SSE 流式（meta/delta/done）· 会话存储与审计留存（AppKey 隔离）· 管理台会话观测与试聊 |
+| **评测中心（V3.5）** | 评测集/用例管理（CONTAINS/REGEX/LLM-as-judge 四种评分）· 批量并发运行（错误隔离/超时兜底）· 通过率/平均分/P95 报告 · **发布门禁**（版本发布前回归达标，未达标拒绝上架）|
+| **治理纵深（V3.6）** | 管理面**审计日志**（全量变更捕获/机密脱敏/异步批量落库/查询页面）· **依赖熔断器**（滑动窗口失败率→OPEN→HALF_OPEN，fail-fast 503）· **per-Agent 配额**（QPS/日量，配额链第三层，引擎豁免）|
 | **执行监控** | 任务筛选定位（状态 / Skill / 租户 / 仅看失败 / 排序）· 详情抽屉（时间线 / CI-CD 流程图 / 模型调用明细 / 产物预览）· 强制终止 / 重试 / 回调死信台 |
 | **Skill 管理** | 上传校验（CODE/AGENT 自动识别）· 版本审核（通过 / 驳回留痕）· 秒级回滚 · 上/下架二次确认 · 单 Skill 监控 Tab · 试运行 |
 | **消耗看板** | Token 与费用聚合（按 Skill / 模型 / 租户 / 按日）· 失败成本 · 任务对照（成本 vs 定价收入）· 月度预算与阈值告警 |
@@ -50,6 +58,12 @@
 | 模块 | 能力 |
 |---|---|
 | **总览（首页）** | 运行健康 KPI（队列 / 成功率 / P99 / 告警）+ 消耗总览 KPI（30 天点数 / tokens / 调用 / 失败成本）+ 日消耗趋势 + Skill 排行 + 快捷入口 |
+| **Agent 管理（V3.0/V3.2）** | Agent 登记 / 版本登记（双运行时：**沙箱 Skill 包** 或 **远程 MCP 服务**——业务自持 + Nacos 注册发现，平台管目录/路由/观测）/ 审核发布流转 / 秒级回滚 / 上下架 / SLA 与成本标签 / 能力字典 / 路由打分测试 / 试运行 |
+| **画布编排（V3.1/V3.7）** | React Flow 可视化 DAG 画布（dagre 自动布局/自定义节点卡片/拖拽面板）· 7 种节点：START/END/**Agent**/**意图识别**/MCP 工具/**LLM 调用**/**代码**(Aviator) · 条件边自动路由（* 兜底）· 试运行实时点亮节点状态 · AI 生成编排 |
+| **MCP 注册中心（V3.3）** | MCP Server 业务级注册目录（端点/Nacos/凭据 AES/标签/健康探测）· tools/list 工具聚合缓存 · 画布 TOOL 节点直调 MCP 工具 · per-Agent 工具授权（未授权 403）· 内部代理端点（凭据永不下发包）|
+| **对话会话（V3.4）** | 对话型 Agent API（REMOTE_MCP 运行时）· 多轮上下文窗口注入 · SSE 流式（meta/delta/done）· 会话存储与审计留存（AppKey 隔离）· 管理台会话观测与试聊 |
+| **评测中心（V3.5）** | 评测集/用例管理（CONTAINS/REGEX/LLM-as-judge 四种评分）· 批量并发运行（错误隔离/超时兜底）· 通过率/平均分/P95 报告 · **发布门禁**（版本发布前回归达标，未达标拒绝上架）|
+| **治理纵深（V3.6）** | 管理面**审计日志**（全量变更捕获/机密脱敏/异步批量落库/查询页面）· **依赖熔断器**（滑动窗口失败率→OPEN→HALF_OPEN，fail-fast 503）· **per-Agent 配额**（QPS/日量，配额链第三层，引擎豁免）|
 | **执行监控** | 任务筛选定位（状态 / Skill / 租户 / 仅看失败 / 排序）· 详情抽屉（时间线 / CI-CD 流程图 / 模型调用明细 / 产物预览）· 强制终止 / 重试 / 回调死信台 |
 | **Skill 管理** | 上传校验（CODE/AGENT 自动识别）· 版本审核（通过 / 驳回留痕）· 秒级回滚 · 上/下架二次确认 · 单 Skill 监控 Tab · 试运行 |
 | **消耗看板** | Token 与费用聚合（按 Skill / 模型 / 租户 / 按日）· 失败成本 · 任务对照（成本 vs 定价收入）· 月度预算与阈值告警 |
@@ -72,14 +86,14 @@
 ## 架构总览
 
 ```
-调用方 ──POST /execute──→ skill-gateway（鉴权→限流→计费冻结→入 MQ）
+调用方 ──POST /execute──→ ai-gateway（鉴权→限流→计费冻结→入 MQ）
                               └→ skill-worker（K8s Job 沙箱执行 → 产物落 OSS → 结算 → 回调/轮询）
 recharge-service（充值平台：订单 / 支付渠道 / C 端用户）──orderNo 幂等入账──→ billing-service（账户 / 冻结 / 结算 / 流水 / 对账）
 ```
 
 | 模块 | 技术栈 | 职责 |
 |---|---|---|
-| [skill-gateway](skill-gateway/) | Java / Spring Boot | 统一接入网关：HMAC 鉴权、双层限流（Key 级 / 租户汇总：QPS / 并发 / 日调用量）、计费预校验与冻结、调度入 MQ、执行查询/取消/重试、Skill 生命周期与市场、素材双通道、模型网关、FREE 埋点 |
+| [ai-gateway](ai-gateway/) | Java / Spring Boot | 统一接入网关：HMAC 鉴权、双层限流（Key 级 / 租户汇总：QPS / 并发 / 日调用量）、计费预校验与冻结、调度入 MQ、执行查询/取消/重试、Skill 生命周期与市场、素材双通道、模型网关、FREE 埋点 |
 | [billing-service](billing-service/) | Java / Spring Boot | 点数账户（key 即账户）、冻结 / 结算 / 退款、不可变流水、FROZEN 超 24h 对账兜底；独立部署独立库 |
 | [skill-worker](skill-worker/) | Python | 消费 `skill-execute`，每任务编排为一个加固 K8s Job 沙箱；先落产物 → 再结算 → 最后置终态；看门狗故障自愈；回调 HMAC 签名 + 1/5/15min 退避重试；飞书群告警（长跑 / 失败 / token 超限） |
 | [recharge-service](recharge-service/) | Java / Spring Boot | 充值平台：订单状态机、支付渠道抽象（微信 Native / 支付宝骨架 / Mock）、C 端用户体系；独立部署独立库 |
@@ -107,7 +121,7 @@ recharge-service（充值平台：订单 / 支付渠道 / C 端用户）──or
 #    各服务的密钥（OSS/COS、CRYPTO_KEY、ADMIN_TOKEN、JWT_SECRET 等）一律经环境变量注入，仓库不保留真实凭证
 # 2) 初始化数据库：各服务 src/main/resources/db/ 下schema-*.sql（或直接用 docker-compose 的 MySQL 自动建库）
 # 3) 启动四个后端（dev profile，默认端口 gateway 8888 / billing 8081）
-cd skill-gateway   && mvn spring-boot:run -Dspring-boot.run.profiles=dev
+cd ai-gateway   && mvn spring-boot:run -Dspring-boot.run.profiles=dev
 cd billing-service && mvn spring-boot:run -Dspring-boot.run.profiles=dev
 cd recharge-service && mvn spring-boot:run -Dspring-boot.run.profiles=dev
 cd skill-worker    && python -m skill_worker.scheduler.main   # SANDBOX_MODE=local 本地直跑
@@ -122,7 +136,7 @@ cd frontend/user-portal   && npm i && npm run dev
 
 ```
 skill-platform/
-├── skill-gateway/        # 统一接入网关（Java）
+├── ai-gateway/        # 统一接入网关（Java）
 ├── billing-service/      # 计费服务（Java，独立库）
 ├── skill-worker/         # 沙箱执行编排（Python）
 ├── recharge-service/     # 充值平台（Java，独立库）

@@ -1,6 +1,6 @@
 # recharge-service（充值平台）
 
-SkillGate 的充值服务（技术方案 v7.0 §10.4）：订单状态机、支付渠道抽象、C 端用户体系。**独立 recharge 库、独立部署**——不并入 billing-service（安全暴露面 / 职责审计 / 迭代节奏三条理由见方案）。
+AgentGate 的充值服务（技术方案 v7.0 §10.4）：订单状态机、支付渠道抽象、C 端用户体系。**独立 recharge 库、独立部署**——不并入 billing-service（安全暴露面 / 职责审计 / 迭代节奏三条理由见方案）。
 
 **职责一句话：recharge-service 碰渠道和用户，billing 只碰账户和流水，两者间只有 §5.7 两个 admin API（签发 / 入账）——orderNo 幂等入账即防腐层。**
 

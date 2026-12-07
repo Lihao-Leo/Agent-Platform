@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a1a2e"/><stop offset="1" stop-color="#16213e"/>
+    </linearGradient>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0f4ff"/><stop offset="1" stop-color="#e8eeff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1200" height="780" fill="#fafbfc"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="1200" height="48" fill="url(#hdr)"/>
+  <text x="600" y="30" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" letter-spacing="2">AgentGate — 企业级智能体管理平台 · 整体架构（V3.0–V3.7）</text>
+
+  <!-- ═══ 管理后台层 ═══ -->
+  <rect x="30" y="62" width="1140" height="66" rx="8" fill="#f8f9fc" stroke="#d0d5dd" stroke-width="1"/>
+  <text x="42" y="78" fill="#667085" font-size="10" font-weight="600">管理后台（React 18 + AntD 5 · ProLayout）</text>
+  <g font-size="11" fill="#344054" text-anchor="middle">
+    <rect x="50" y="86" width="72" height="30" rx="6" fill="#fff" stroke="#d0d5dd"/><text x="86" y="105">总览</text>
+    <rect x="130" y="86" width="80" height="30" rx="6" fill="#fff" stroke="#d0d5dd"/><text x="170" y="105">执行监控</text>
+    <rect x="218" y="86" width="88" height="30" rx="6" fill="#eff4ff" stroke="#2b7fff"/><text x="262" y="105" fill="#2b7fff" font-weight="600">Agent 管理</text>
+    <rect x="314" y="86" width="88" height="30" rx="6" fill="#eff4ff" stroke="#2b7fff"/><text x="358" y="105" fill="#2b7fff" font-weight="600">画布编排</text>
+    <rect x="410" y="86" width="88" height="30" rx="6" fill="#eff4ff" stroke="#2b7fff"/><text x="454" y="105" fill="#2b7fff" font-weight="600">会话记录</text>
+    <rect x="506" y="86" width="88" height="30" rx="6" fill="#eff4ff" stroke="#2b7fff"/><text x="550" y="105" fill="#2b7fff" font-weight="600">评测中心</text>
+    <rect x="602" y="86" width="104" height="30" rx="6" fill="#eff4ff" stroke="#2b7fff"/><text x="654" y="105" fill="#2b7fff" font-weight="600">MCP 注册中心</text>
+    <rect x="714" y="86" width="80" height="30" rx="6" fill="#fff" stroke="#d0d5dd"/><text x="754" y="105">Skill 管理</text>
+    <rect x="802" y="86" width="88" height="30" rx="6" fill="#fff" stroke="#d0d5dd"/><text x="846" y="105">模型网关</text>
+    <rect x="898" y="86" width="88" height="30" rx="6" fill="#fff" stroke="#d0d5dd"/><text x="942" y="105">消耗看板</text>
+    <rect x="994" y="86" width="88" height="30" rx="6" fill="#fff" stroke="#d0d5dd"/><text x="1038" y="105">审计日志</text>
+    <rect x="1090" y="86" width="70" height="30" rx="6" fill="#fff" stroke="#d0d5dd"/><text x="1125" y="105">系统配置</text>
+  </g>
+
+  <!-- 连接线：管理后台 → Gateway -->
+  <line x1="600" y1="128" x2="600" y2="155" stroke="#2b7fff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <defs><marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#2b7fff"/></marker></defs>
+
+  <!-- ═══ AgentGate Gateway 大框 ═══ -->
+  <rect x="30" y="155" width="1140" height="470" rx="10" fill="url(#gw)" stroke="#2b7fff" stroke-width="2"/>
+  <text x="600" y="175" text-anchor="middle" fill="#2b7fff" font-size="15" font-weight="700">AgentGate Gateway（Java 17 · Spring Boot 3.2）</text>
+
+  <!-- ── 受理五关（顶部横条）── -->
+  <rect x="50" y="186" width="1100" height="32" rx="6" fill="#fff3e0" stroke="#f79009" stroke-width="1"/>
+  <text x="600" y="207" text-anchor="middle" fill="#b54708" font-size="11" font-weight="600">受理五关：① HMAC 鉴权 → ② 三层限流（Key→租户→Agent）→ ③ 计费冻结 → ④ MQ 调度 → ⑤ taskId</text>
+
+  <!-- ── Agent 目录层 ── -->
+  <rect x="50" y="228" width="250" height="82" rx="8" fill="#eff4ff" stroke="#2b7fff" stroke-width="1.5"/>
+  <text x="175" y="246" text-anchor="middle" fill="#2b7fff" font-size="12" font-weight="700">Agent 目录层</text>
+  <g font-size="10" fill="#475467">
+    <text x="62" y="262">• 双运行时：SANDBOX / REMOTE_MCP</text>
+    <text x="62" y="275">• 能力标签 · SLA · 成本标签 · 可见性</text>
+    <text x="62" y="288">• per-Agent 配额（QPS / 日量）</text>
+    <text x="62" y="301">• 意图路由（能力匹配打分）</text>
+  </g>
+
+  <!-- ── 画布编排引擎 ── -->
+  <rect x="315" y="228" width="280" height="82" rx="8" fill="#f9f5ff" stroke="#7a5af8" stroke-width="1.5"/>
+  <text x="455" y="246" text-anchor="middle" fill="#7a5af8" font-size="12" font-weight="700">画布编排引擎（Agent Pipeline Composer）</text>
+  <g font-size="10" fill="#475467">
+    <text x="327" y="262">• 7 种节点：START / END / AGENT / INTENT / TOOL / LLM / CODE</text>
+    <text x="327" y="275">• 条件边自动路由（* 兜底）· 共享上下文 wf_context</text>
+    <text x="327" y="288">• 引擎 tick 推进（条件更新互斥，多实例安全）</text>
+    <text x="327" y="301">• 发布门禁（gate_enabled 评测达标才可发布）</text>
+  </g>
+
+  <!-- ── MCP 注册中心 ── -->
+  <rect x="610" y="228" width="250" height="82" rx="8" fill="#fffaeb" stroke="#f79009" stroke-width="1.5"/>
+  <text x="735" y="246" text-anchor="middle" fill="#f79009" font-size="12" font-weight="700">MCP 注册中心</text>
+  <g font-size="10" fill="#475467">
+    <text x="622" y="262">• Server 目录 + tools/list 聚合</text>
+    <text x="622" y="275">• per-Agent 授权（agent_tool_grant）</text>
+    <text x="622" y="288">• 网关代理（凭据不下发 · 审计）</text>
+    <text x="622" y="301">• 健康探测（60s sweep → UP / DOWN）</text>
+  </g>
+
+  <!-- ── 对话服务 ── -->
+  <rect x="875" y="228" width="275" height="82" rx="8" fill="#ecfdf3" stroke="#12b76a" stroke-width="1.5"/>
+  <text x="1012" y="246" text-anchor="middle" fill="#12b76a" font-size="12" font-weight="700">对话服务（会话态）</text>
+  <g font-size="10" fill="#475467">
+    <text x="887" y="262">• 会话存储（agent_session / message）</text>
+    <text x="887" y="275">• 多轮上下文窗口（默认 10 条可调）</text>
+    <text x="887" y="288">• SSE 流式（meta / delta / done + 心跳）</text>
+    <text x="887" y="301">• Prompt 消毒（9 种注入模式防御）</text>
+  </g>
+
+  <!-- ── 评测体系 ── -->
+  <rect x="50" y="322" width="250" height="82" rx="8" fill="#fdf2fa" stroke="#f04438" stroke-width="1.5"/>
+  <text x="175" y="340" text-anchor="middle" fill="#f04438" font-size="12" font-weight="700">评测体系</text>
+  <g font-size="10" fill="#475467">
+    <text x="62" y="356">• 数据集 / 用例（CONTAINS / REGEX / LLM-judge）</text>
+    <text x="62" y="369">• 批量并发运行（Semaphore + 超时兜底）</text>
+    <text x="62" y="382">• 通过率 / 平均分 / P95 报告</text>
+    <text x="62" y="395">• 发布门禁（gate_enabled 评测达标才可发布）</text>
+  </g>
+
+  <!-- ── 治理面 ── -->
+  <rect x="315" y="322" width="280" height="82" rx="8" fill="#fef3f2" stroke="#f04438" stroke-width="1.5"/>
+  <text x="455" y="340" text-anchor="middle" fill="#f04438" font-size="12" font-weight="700">治理面</text>
+  <g font-size="10" fill="#475467">
+    <text x="327" y="356">• 审计日志（全量捕获 / 脱敏 / 异步批量落库）</text>
+    <text x="327" y="369">• 熔断器（滑动窗口 → OPEN → HALF_OPEN）</text>
+    <text x="327" y="382">• per-Agent 配额链（Key → 租户 → Agent）</text>
+    <text x="327" y="395">• RBAC · 工具授权（agent_tool_grant）</text>
+  </g>
+
+  <!-- ── Nacos AI Registry 同步 ── -->
+  <rect x="610" y="322" width="250" height="82" rx="8" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="735" y="340" text-anchor="middle" fill="#0ea5e9" font-size="12" font-weight="700">Nacos AI Registry 同步</text>
+  <g font-size="10" fill="#475467">
+    <text x="622" y="356">• Agent / Skill / MCP 元数据 → Nacos</text>
+    <text x="622" y="369">• fire-and-forget（异步不阻塞）</text>
+    <text x="622" y="382">• Nacos 管实例发现（技术注册）</text>
+    <text x="622" y="395">• AgentGate 管业务治理（互补）</text>
+  </g>
+
+  <!-- ── 模型网关 ── -->
+  <rect x="875" y="322" width="275" height="82" rx="8" fill="#fdf2f8" stroke="#df89d8" stroke-width="1.5"/>
+  <text x="1012" y="340" text-anchor="middle" fill="#c11574" font-size="12" font-weight="700">模型网关</text>
+  <g font-size="10" fill="#475467">
+    <text x="887" y="356">• alias 路由 + 回退链（OpenAI 兼容）</text>
+    <text x="887" y="369">• 密钥 AES 加密托管</text>
+    <text x="887" y="382">• 流式透传（SSE）</text>
+    <text x="887" y="395">• INTENT / LLM / 对话共用通道</text>
+  </g>
+
+  <!-- ── 中间连接线（Agent 目录 ↔ 画布 ↔ MCP ↔ 对话）── -->
+  <g stroke="#d0d5dd" stroke-width="1" fill="none">
+    <path d="M300,269 L315,269" marker-end="url(#arr-grey)"/>
+    <path d="M595,269 L610,269" marker-end="url(#arr-grey)"/>
+    <path d="M860,269 L875,269" marker-end="url(#arr-grey)"/>
+    <path d="M300,363 L315,363" marker-end="url(#arr-grey)"/>
+  </g>
+  <defs><marker id="arr-grey" markerWidth="6" markerHeight="4" refX="6" refY="2" orient="auto"><path d="M0,0 L6,2 L0,4" fill="#98a2b3"/></marker></defs>
+
+  <!-- ── 分隔线：以下是执行与基础设施 ── -->
+  <line x1="30" y1="420" x2="1170" y2="420" stroke="#e4e7ec" stroke-width="1" stroke-dasharray="6,3"/>
+  <text x="600" y="433" text-anchor="middle" fill="#98a2b3" font-size="10">执行与基础设施层</text>
+
+  <!-- ── SANDBOX 沙箱执行 ── -->
+  <rect x="50" y="445" width="250" height="70" rx="8" fill="#fff" stroke="#d0d5dd"/>
+  <text x="175" y="465" text-anchor="middle" fill="#344054" font-size="12" font-weight="600">SANDBOX 沙箱（K8s Job）</text>
+  <g font-size="10" fill="#667085">
+    <text x="62" y="480">• SANDBOX 运行时 Skill 包执行</text>
+    <text x="62" y="493">• 产物落 OSS → 结算 → 回调</text>
+  </g>
+
+  <!-- ── REMOTE_MCP 远程 ── -->
+  <rect x="320" y="445" width="250" height="70" rx="8" fill="#fff" stroke="#d0d5dd"/>
+  <text x="445" y="465" text-anchor="middle" fill="#344054" font-size="12" font-weight="600">REMOTE_MCP 远程（业务服务）</text>
+  <g font-size="10" fill="#667085">
+    <text x="332" y="480">• Nacos 发现 → MCP 直调</text>
+    <text x="332" y="493">• 异步回调回填 execution 终态</text>
+  </g>
+
+  <!-- ── 计费 ── -->
+  <rect x="590" y="445" width="180" height="70" rx="8" fill="#fff" stroke="#d0d5dd"/>
+  <text x="680" y="465" text-anchor="middle" fill="#344054" font-size="12" font-weight="600">billing-service</text>
+  <text x="680" y="480" text-anchor="middle" fill="#667085" font-size="10">冻结 → 结算 → 退款 → 对账</text>
+
+  <!-- ── Nacos ── -->
+  <rect x="790" y="445" width="180" height="70" rx="8" fill="#f0f9ff" stroke="#0ea5e9"/>
+  <text x="880" y="465" text-anchor="middle" fill="#0ea5e9" font-size="12" font-weight="600">Nacos 3.x</text>
+  <text x="880" y="480" text-anchor="middle" fill="#667085" font-size="10">AI Registry + 实例发现</text>
+
+  <!-- ── MQ ── -->
+  <rect x="990" y="445" width="180" height="70" rx="8" fill="#fff" stroke="#d0d5dd"/>
+  <text x="1080" y="465" text-anchor="middle" fill="#344054" font-size="12" font-weight="600">RocketMQ 5.3</text>
+  <text x="1080" y="480" text-anchor="middle" fill="#667085" font-size="10">skill-execute / settle / callback</text>
+
+  <!-- ── 存储 ── -->
+  <rect x="50" y="528" width="510" height="70" rx="8" fill="#fff" stroke="#d0d5dd"/>
+  <text x="305" y="548" text-anchor="middle" fill="#344054" font-size="12" font-weight="600">存储层</text>
+  <g font-size="10" fill="#667085">
+    <text x="62" y="565">MySQL 8（22 + 18 张表）· Redis 7（限流/配额/缓存）· OSS（Skill包/产物/素材）</text>
+    <text x="62" y="578">Milvus 2.4（KB 向量 · 可选）· Nacos Config（AI 资产元数据同步）</text>
+  </g>
+
+  <!-- ── MQ Topic ── -->
+  <rect x="580" y="528" width="280" height="70" rx="8" fill="#fff" stroke="#d0d5dd"/>
+  <text x="720" y="548" text-anchor="middle" fill="#344054" font-size="12" font-weight="600">MQ Topics</text>
+  <g font-size="10" fill="#667085">
+    <text x="592" y="565">skill-execute · skill-settle</text>
+    <text x="592" y="578">skill-callback-retry · skill-callback-dlq</text>
+  </g>
+
+  <!-- ── 版本标签 ── -->
+  <rect x="880" y="528" width="290" height="70" rx="8" fill="#f8f9fc" stroke="#d0d5dd"/>
+  <text x="1025" y="548" text-anchor="middle" fill="#344054" font-size="12" font-weight="600">版本演进</text>
+  <g font-size="10" fill="#667085">
+    <text x="892" y="564">V3.0 Agent 目录层</text>
+    <text x="892" y="577">V3.1 画布编排 · V3.2 远程运行时 · V3.3 MCP 注册</text>
+    <text x="892" y="590">V3.4 对话会话 · V3.5 评测 · V3.6 治理 · V3.7 画布增强</text>
+  </g>
+
+  <!-- ═══ 底部 ═══ -->
+  <rect x="0" y="740" width="1200" height="40" fill="url(#hdr)"/>
+  <text x="600" y="765" text-anchor="middle" fill="#98a2b3" font-size="11">
+    AgentGate · 企业级智能体管理平台 · AI Runtime &amp; Governance
+  </text>
+</svg>

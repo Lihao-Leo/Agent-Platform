@@ -8,7 +8,7 @@
 
 ## 范围
 
-- `skill-gateway` / `billing-service` / `skill-worker` / `recharge-service`
+- `ai-gateway` / `billing-service` / `skill-worker` / `recharge-service`
 - `frontend/admin-console` / `frontend/user-portal`
 
 ## 已知设计边界（不视为漏洞）

@@ -22,7 +22,7 @@ export default function PortalLayout() {
         <div className="portal-nav-inner">
           <span className="portal-brand">
             <span className="portal-mark">S</span>
-            <b>SkillGate</b>
+            <b>AgentGate</b>
             <span className="portal-sub">用户中心</span>
           </span>
           <nav className="portal-menu">

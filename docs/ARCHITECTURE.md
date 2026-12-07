@@ -1,4 +1,8 @@
-> **SkillGate 平台技术方案**（内部立项名「Skill 执行平台」；v7.0 与代码实现逐节对齐）
+> **AgentGate 平台技术方案**（内部立项名「Skill 执行平台」；v7.0 与代码实现逐节对齐）
+> 
+> **V3.2 更名注记**：平台品牌已由 SkillGate 更名为 **AgentGate**（企业级智能体管理平台）；代码坐标（`com.skill.platform` 包名、`skill_*` 表名、Maven artifactId）保持不变，逐步迁移。
+>
+> **V3.7 架构注记**：智能体管理平台增量技术方案（Agent 目录 / 画布编排 / MCP 注册 / 对话 / 评测 / 治理）见 [`ARCHITECTURE-AGENTGATE.md`](ARCHITECTURE-AGENTGATE.md)（v8.0，覆盖 V3.0~V3.7 全部新增能力）。
 
 # Skill 执行平台\-技术方案
 
@@ -46,7 +50,9 @@
 
 ### 3\.1 接入与管理服务（skill\-gateway，Java）
 
-![整体架构](images/architecture-overview.jpg)
+> ⚠️ 下图为 v7.0 Skill 执行平台架构，**不包含 V3.0~V3.7 新增模块**（Agent 目录 / 画布编排 / MCP 注册中心 / 对话 / 评测 / 治理）；最新架构见 [ARCHITECTURE-AGENTGATE.md](ARCHITECTURE-AGENTGATE.md) §3 与 [Mermaid 架构图](images/diagrams.md)。
+>
+> ![AgentGate 整体架构（V3.0–V3.7）](images/architecture-v3.svg)
 
 > 📊 整体架构图（可编辑画板，已按 v6\.1 重绘：结果双通道，无 sync）
 > 
@@ -183,7 +189,9 @@ MySQL（`skill_platform` / `skill_billing` / `recharge` 三库）· OSS（Skill 
 
 ### 4\.2 执行模型
 
-![执行时序](images/seq-execution.jpg)
+> ⚠️ 下图为 v7.0 执行时序（不含 Agent 归因 / REMOTE_MCP 远程调用）；最新见 [Mermaid 架构图](images/diagrams.md) §2。
+>
+> ![执行时序（v7.0 · 待更新）](images/seq-execution.jpg)
 
 > 📊 执行时序（可编辑画板，已按 v6\.1 重绘：终态双通道 ①回调/②轮询）
 > 
@@ -295,7 +303,7 @@ def execute(req):                                       # 受理五关（§4.2�
 任务启动时注入环境变量：
 
 ```bash
-OPENAI_BASE_URL=http://skill-gateway.platform.svc/v1   # 平台模型网关（v7.0，原 LiteLLM 地址）
+OPENAI_BASE_URL=http://ai-gateway.platform.svc/v1   # 平台模型网关（v7.0，原 LiteLLM 地址）
 OPENAI_API_KEY={internal-token}-task-{taskId}          # 仅沙箱流量可用（网关按此鉴权）
 SKILL_MODELS=llm-text,video-gen
 ```

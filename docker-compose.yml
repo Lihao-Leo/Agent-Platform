@@ -1,6 +1,8 @@
+name: "agentgate"
+
 version: "3.8"
 
-# SkillGate 本地开发基础设施：MySQL 8 / Redis / RocketMQ 5
+# AgentGate 本地开发基础设施：MySQL 8 / Redis / RocketMQ 5
 # 用法：docker compose up -d
 # 应用配置经各服务 application-dev.yml / skill-worker/.env 连接 127.0.0.1
 
@@ -16,7 +18,7 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
       # 首次启动自动建库（三个库一次就位）
-      - ./skill-gateway/src/main/resources/db/schema-skill-platform.sql:/docker-entrypoint-initdb.d/01_skill_platform.sql:ro
+      - ./ai-gateway/src/main/resources/db/schema-skill-platform.sql:/docker-entrypoint-initdb.d/01_skill_platform.sql:ro
       - ./billing-service/src/main/resources/db/schema-skill-billing.sql:/docker-entrypoint-initdb.d/02_skill_billing.sql:ro
       - ./recharge-service/src/main/resources/db/schema-recharge.sql:/docker-entrypoint-initdb.d/03_recharge.sql:ro
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
