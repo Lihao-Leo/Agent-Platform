@@ -298,3 +298,15 @@ body {
   .wall-body { grid-template-columns: 1fr; }
   .wall-grid { grid-template-columns: 1fr; }
 }
+
+/* 画布：节点悬停显示删除按钮 */
+.flow-node-delete {
+  display: inline-flex !important;
+  opacity: 0;
+  transition: opacity .15s;
+  cursor: pointer;
+  z-index: 4;
+}
+.react-flow__node:hover .flow-node-delete {
+  opacity: 1;
+}

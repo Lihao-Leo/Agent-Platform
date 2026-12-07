@@ -8,6 +8,12 @@ import LoginPage from './pages/Login'
 import HomePage from './pages/Home'
 import ConnectPage from './pages/Connect'
 import SkillsPage from './pages/Skills'
+import AgentsPage from './pages/Agents'
+import FlowsPage from './pages/Flows'
+import McpPage from './pages/Mcp'
+import ChatSessionsPage from './pages/ChatSessions'
+import EvalsPage from './pages/Evals'
+import AuditLogsPage from './pages/AuditLogs'
 import AppKeysPage from './pages/AppKeys'
 import ExecutionsPage from './pages/Executions'
 import WallPage from './pages/Wall'
@@ -61,6 +67,54 @@ export const router = createBrowserRouter([
         element: (
           <RequirePerm perm="skill:read">
             <SkillsPage />
+          </RequirePerm>
+        ),
+      },
+      {
+        path: '/agents',
+        element: (
+          <RequirePerm perm="agent:read">
+            <AgentsPage />
+          </RequirePerm>
+        ),
+      },
+      {
+        path: '/flows',
+        element: (
+          <RequirePerm perm="workflow:read">
+            <FlowsPage />
+          </RequirePerm>
+        ),
+      },
+      {
+        path: '/mcp',
+        element: (
+          <RequirePerm perm="mcp:read">
+            <McpPage />
+          </RequirePerm>
+        ),
+      },
+      {
+        path: '/agent-sessions',
+        element: (
+          <RequirePerm perm="agent:read">
+            <ChatSessionsPage />
+          </RequirePerm>
+        ),
+      },
+      {
+        path: '/evals',
+        element: (
+          <RequirePerm perm="eval:read">
+            <EvalsPage />
+          </RequirePerm>
+        ),
+      },
+      {
+        path: '/audit',
+        element: (
+          <RequirePerm perm="audit:read">
+            <AuditLogsPage />
           </RequirePerm>
         ),
       },

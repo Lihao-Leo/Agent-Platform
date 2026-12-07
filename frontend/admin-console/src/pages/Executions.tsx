@@ -256,7 +256,10 @@ export default function ExecutionsPage() {
   const recentColumns: ColumnsType<any> = [
     { title: 'taskId', dataIndex: 'taskId', width: 250, className: 'mono' },
     { title: '租户', dataIndex: 'tenantId', width: 140 },
-    { title: 'Skill', dataIndex: 'skillCode', width: 170 },
+    { title: 'Skill / Agent', key: 'skillAgent', width: 200,
+      render: (_, row) => row.agentCode
+        ? <Space size={4}><Tag color="blue">Agent</Tag>{row.agentCode}</Space>
+        : <span>{row.skillCode}</span> },
     {
       title: '状态', width: 110,
       render: (_, row) => (
@@ -316,7 +319,10 @@ export default function ExecutionsPage() {
 
   const deadColumns: ColumnsType<any> = [
     { title: 'taskId', dataIndex: 'taskId', width: 250, className: 'mono' },
-    { title: 'Skill', dataIndex: 'skillCode', width: 170 },
+    { title: 'Skill / Agent', key: 'skillAgent', width: 200,
+      render: (_, row) => row.agentCode
+        ? <Space size={4}><Tag color="blue">Agent</Tag>{row.agentCode}</Space>
+        : <span>{row.skillCode}</span> },
     { title: '回调地址', dataIndex: 'callbackUrl', ellipsis: true },
     {
       title: '操作', width: 140,
@@ -375,7 +381,7 @@ export default function ExecutionsPage() {
                         options={Object.entries(statusMeta).map(([value, m]) => (
                           { value, label: m.label }))}
                       />
-                      <Input value={filters.skill} placeholder="Skill 搜索" allowClear
+                      <Input value={filters.skill} placeholder="Skill / Agent 搜索" allowClear
                              style={{ width: 170 }}
                              onChange={(e) => setFilters((prev) => ({ ...prev, skill: e.target.value }))}
                              onPressEnter={() => applyWith({ skill: filters.skill })} />

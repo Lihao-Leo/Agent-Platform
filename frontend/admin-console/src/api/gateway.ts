@@ -546,6 +546,336 @@ export interface RechargeResult {
   alreadyCredited: boolean
 }
 
+// ---- Agent 目录层类型（V3.0，对齐 AgentDtos）----
+export interface AgentSummary {
+  tenantId: string
+  agentCode: string
+  name: string
+  description: string | null
+  iconUrl: string | null
+  visibility: string
+  defaultVersion: string | null
+  slaConfig: string | null
+  costTag: string | null
+  status: number
+  createdBy: string
+  createdAt: string | null
+}
+
+export interface AgentVersionView {
+  id: number
+  version: string
+  bindSkillTenant: string | null
+  bindSkillCode: string
+  bindSkillVersion: string | null
+  runtimeType: string
+  config: string | null
+  changelog: string | null
+  status: number
+  createdBy: string
+  reviewer: string | null
+  reviewedAt: string | null
+  rejectReason: string | null
+  createdAt: string | null
+  capabilities: AgentCapabilityView[]
+}
+
+export interface AgentCapabilityView {
+  capabilityCode: string
+  capabilityName: string
+  groupName: string | null
+  description: string | null
+  enabled: number | null
+  sortNo: number | null
+}
+
+export interface AgentDetail {
+  agent: AgentSummary
+  versions: AgentVersionView[]
+  defaultVersionCapabilities: AgentCapabilityView[]
+}
+
+export interface AgentPage {
+  total: number
+  pageNo: number
+  pageSize: number
+  items: AgentSummary[]
+}
+
+export interface AgentCapabilityPage {
+  total: number
+  items: AgentCapabilityView[]
+}
+
+export interface AgentDirectoryItem {
+  agentCode: string
+  name: string
+  description: string | null
+  iconUrl: string | null
+  defaultVersion: string
+  slaConfig: Record<string, unknown> | null
+  capabilities: string[] | null
+  pricingConfig: Record<string, unknown> | null
+  updatedAt: string | null
+}
+
+export interface AgentDirectoryPage {
+  total: number
+  pageNo: number
+  pageSize: number
+  items: AgentDirectoryItem[]
+}
+
+export interface AgentDirectoryDetail {
+  agent: AgentDirectoryItem
+  costTag: Record<string, unknown> | null
+  bindSkillCode: string | null
+  invocationSpec: Record<string, unknown> | null
+  outputConfig: Record<string, unknown> | null
+}
+
+export interface AgentMatchPage {
+  total: number
+  items: {
+    agentCode: string
+    name: string
+    description: string | null
+    defaultVersion: string
+    score: number
+    matchedCapabilities: string[]
+    slaConfig: Record<string, unknown> | null
+  }[]
+}
+
+export interface AgentExecuteResult {
+  taskId: string
+  agentCode: string
+  agentVersion: string
+  resolvedSkillCode: string
+  resolvedSkillVersion: string | null
+  count: number | null
+  status: string
+  idempotentHit: boolean
+}
+
+// ---- 画布编排类型（V3.1，对齐 WorkflowDtos）----
+export interface WorkflowGraph {
+  nodes: {
+    key: string
+    type: 'START' | 'END' | 'AGENT' | 'INTENT' | 'TOOL' | 'LLM' | 'CODE'
+    name: string
+    x?: number | null
+    y?: number | null
+    config?: {
+      agentCode?: string
+      instructionsTemplate?: string
+      alias?: string
+      intents?: { label: string; description?: string }[]
+      instructions?: string
+      serverCode?: string
+      toolName?: string
+      systemPrompt?: string
+      userPrompt?: string
+      expression?: string
+    } | null
+  }[]
+  edges: {
+    from: string
+    to: string
+    condition?: { intent: string } | null
+  }[]
+}
+
+export interface WorkflowSummary {
+  workflowCode: string
+  name: string
+  description: string | null
+  status: number
+  revision: number
+  createdBy: string
+  createdAt: string | null
+  updatedAt: string | null
+}
+
+export interface WorkflowDetail {
+  workflow: WorkflowSummary
+  graph: WorkflowGraph
+}
+
+export interface WorkflowPage {
+  total: number
+  pageNo: number
+  pageSize: number
+  items: WorkflowSummary[]
+}
+
+export interface WorkflowRunView {
+  runId: string
+  workflowCode: string
+  status: string
+  instructions: string | null
+  errorMessage: string | null
+  triggeredBy: string
+  createdAt: string | null
+  finishedAt: string | null
+  nodes: {
+    nodeKey: string
+    nodeType: string
+    nodeName: string | null
+    agentCode: string | null
+    status: string
+    seq: number
+    taskId: string | null
+    output: string | null
+    errorMessage: string | null
+    attempts: number
+    startedAt: string | null
+    finishedAt: string | null
+  }[]
+}
+
+export interface WorkflowRunPage {
+  total: number
+  pageNo: number
+  pageSize: number
+  items: WorkflowRunView[]
+}
+
+// ---- MCP 注册中心类型（V3.3）----
+export interface McpServerRow {
+  serverCode: string
+  name: string
+  description: string | null
+  endpointOverride: string | null
+  nacosServiceName: string | null
+  authType: string
+  authHeader: string | null
+  hasCredential: boolean
+  tags: string | null
+  status: number
+  healthStatus: string | null
+  healthCheckedAt: string | null
+  lastError: string | null
+  createdBy: string
+}
+
+export interface McpToolRow {
+  toolName: string
+  description: string
+  inputSchema: string
+  enabled: number
+  updatedAt: string | null
+}
+
+export interface EvalDatasetRow {
+  datasetCode: string
+  name: string
+  description: string | null
+  targetAgentCode: string
+  judgeAlias: string | null
+  passThreshold: number
+  gateEnabled: number
+  minPassRate: number
+  status: number
+  createdBy: string
+  createdAt: string | null
+}
+
+export interface EvalCaseRow {
+  id: number
+  name: string
+  sortNo: number
+  input: string
+  expected: string | null
+  scoringType: string
+  enabled: number
+}
+
+export interface EvalRunRow {
+  runId: string
+  datasetCode: string
+  targetAgentCode: string
+  targetVersion: string
+  runtimeType?: string
+  status: string
+  total: number
+  passed: number
+  failed: number
+  errorCount: number
+  passRate: number | null
+  avgScore: number | null
+  p95LatencyMs: number | null
+  errorMessage: string | null
+  triggeredBy: string
+  createdAt: string | null
+  finishedAt: string | null
+}
+
+export interface EvalCaseResultRow {
+  caseName: string
+  status: string
+  score: number | null
+  input: string | null
+  actualOutput: string | null
+  expected: string | null
+  judgeDetail: string | null
+  latencyMs: number | null
+  errorMessage: string | null
+}
+
+export interface AgentSessionRow {
+  sessionId: string
+  agentCode: string
+  agentVersion: string
+  title: string | null
+  status: string
+  messageCount: number
+  lastMessageAt: string | null
+  createdAt: string | null
+}
+
+export interface AgentSessionMessageRow {
+  seq: number
+  role: string
+  content: string
+  createdAt: string | null
+}
+
+export interface AuditLogRow {
+  id: number
+  occurredAt: string
+  actorType: string
+  actor: string
+  method: string
+  path: string
+  resourceType: string | null
+  resourceId: string | null
+  statusCode: number
+  result: string
+  detail: string | null
+  ip: string | null
+  latencyMs: number | null
+}
+
+export interface AgentQuotaRow {
+  agentCode: string
+  qps: number | null
+  dailyLimit: number | null
+  enabled: number
+  remark: string | null
+  updatedAt: string | null
+}
+
+export interface McpToolGrantRow {
+  id: number
+  agentCode: string
+  version: string
+  serverCode: string
+  toolName: string
+  grantedBy: string
+  createdAt: string | null
+}
+
 export const gatewayApi = (() => {
   const client = createGatewayClient({
     getCredentials: () => {
@@ -928,5 +1258,261 @@ export const gatewayApi = (() => {
     adminRecharge: (appKeyId: string, points: number, orderNo: string) =>
       client.adminJson<RechargeResult>('POST',
         '/api/v1/admin/credits/recharge', { appKeyId, points, orderNo }),
+
+    // ---- Agent 目录层（V3.0：管理面 JWT + 开放面 HMAC）----
+    adminListAgents: (opts: { tenantId?: string; agentCode?: string; visibility?: string;
+      status?: number; pageNo: number; pageSize: number }) =>
+      client.adminJson<AgentPage>('GET', '/api/v1/admin/agents' + buildQuery({
+        tenantId: opts.tenantId || undefined,
+        agentCode: opts.agentCode || undefined,
+        visibility: opts.visibility || undefined,
+        status: opts.status,
+        pageNo: opts.pageNo,
+        pageSize: opts.pageSize,
+      })),
+    adminAgentDetail: (tenantId: string, agentCode: string) =>
+      client.adminJson<AgentDetail>('GET',
+        `/api/v1/admin/agents/${encodeURIComponent(tenantId)}/${encodeURIComponent(agentCode)}`),
+    adminRegisterAgent: (tenantId: string, payload: {
+      agentCode: string; name: string; description?: string; iconUrl?: string
+      visibility?: string }) =>
+      client.adminJson<AgentSummary>('POST',
+        `/api/v1/admin/agents/${encodeURIComponent(tenantId)}`, payload),
+    adminUpdateAgent: (tenantId: string, agentCode: string, payload: {
+      name?: string; description?: string; iconUrl?: string }) =>
+      client.adminJson<AgentSummary>('PUT',
+        `/api/v1/admin/agents/${encodeURIComponent(tenantId)}/${encodeURIComponent(agentCode)}`,
+        payload),
+    adminRegisterAgentVersion: (tenantId: string, agentCode: string, payload: {
+      version: string; bindSkillTenant?: string; bindSkillCode?: string
+      bindSkillVersion?: string; runtimeType?: string
+      config?: string; changelog?: string
+      capabilities?: { capabilityCode: string; weight?: number }[] }) =>
+      client.adminJson<AgentVersionView>('PUT',
+        `/api/v1/admin/agents/${encodeURIComponent(tenantId)}/${encodeURIComponent(agentCode)}`
+        + `/versions`, payload),
+    adminReviewAgentVersion: (tenantId: string, agentCode: string, version: string,
+                              status: 1 | 2, reason?: string) =>
+      client.adminJson<AgentVersionView>('PUT',
+        `/api/v1/admin/agents/${encodeURIComponent(tenantId)}/${encodeURIComponent(agentCode)}`
+        + `/versions/${encodeURIComponent(version)}/status`, { status, reason }),
+    adminSetAgentDefaultVersion: (tenantId: string, agentCode: string, version: string) =>
+      client.adminJson<AgentSummary>('PUT',
+        `/api/v1/admin/agents/${encodeURIComponent(tenantId)}/${encodeURIComponent(agentCode)}`
+        + `/default-version`, { version }),
+    adminSetAgentVisibility: (tenantId: string, agentCode: string,
+                              visibility: 'PUBLIC' | 'PRIVATE') =>
+      client.adminJson<AgentSummary>('PUT',
+        `/api/v1/admin/agents/${encodeURIComponent(tenantId)}/${encodeURIComponent(agentCode)}`
+        + `/visibility`, { visibility }),
+    adminUpdateAgentConfig: (tenantId: string, agentCode: string, payload: {
+      slaConfig?: string; costTag?: string }) =>
+      client.adminJson<AgentSummary>('PUT',
+        `/api/v1/admin/agents/${encodeURIComponent(tenantId)}/${encodeURIComponent(agentCode)}`
+        + `/config`, payload),
+    adminDeleteAgent: (tenantId: string, agentCode: string) =>
+      client.adminJson<void>('DELETE',
+        `/api/v1/admin/agents/${encodeURIComponent(tenantId)}/${encodeURIComponent(agentCode)}`),
+    adminListAgentCapabilities: (keyword?: string, enabledOnly?: boolean) =>
+      client.adminJson<AgentCapabilityPage>('GET',
+        `/api/v1/admin/agents/capabilities` + buildQuery({
+          keyword: keyword || undefined, enabledOnly: enabledOnly ? 'true' : undefined })),
+    adminUpsertAgentCapability: (payload: {
+      capabilityCode: string; capabilityName: string; groupName?: string
+      description?: string; enabled?: number; sortNo?: number }) =>
+      client.adminJson<AgentCapabilityView>('POST',
+        '/api/v1/admin/agents/capabilities', payload),
+    adminSetAgentCapabilityStatus: (capabilityCode: string, enabled: boolean) =>
+      client.adminJson<AgentCapabilityView>('PUT',
+        `/api/v1/admin/agents/capabilities/${encodeURIComponent(capabilityCode)}/status`,
+        { enabled }),
+
+    // ---- Agent 开放面（HMAC；目录预览 / 路由测试 / 试运行）----
+    listAgents: (opts: { capability?: string; keyword?: string; pageNo: number; pageSize: number }) =>
+      client.signedJson<AgentDirectoryPage>('GET', '/api/v1/agents' + buildQuery({
+        capability: opts.capability || undefined,
+        keyword: opts.keyword || undefined,
+        pageNo: opts.pageNo,
+        pageSize: opts.pageSize,
+      })),
+    agentDetail: (agentCode: string) =>
+      client.signedJson<AgentDirectoryDetail>('GET',
+        `/api/v1/agents/${encodeURIComponent(agentCode)}`),
+    agentMatch: (payload: { requireCapabilities?: string[]; keyword?: string; topK?: number }) =>
+      client.signedJson<AgentMatchPage>('POST', '/api/v1/agents/match', payload),
+    agentExecute: (agentCode: string, payload: {
+      count?: number; clientRequestId: string; instructions?: string; context?: unknown
+      materials?: { type: string; url: string; content?: string }[] }) =>
+      client.signedJson<AgentExecuteResult>('POST',
+        `/api/v1/agents/${encodeURIComponent(agentCode)}/execute`, payload),
+    agentInvocationSpec: (agentCode: string, format: 'markdown' | 'openapi' | 'tool-schema') =>
+      client.signedJson<string>('GET',
+        `/api/v1/agents/${encodeURIComponent(agentCode)}/invocation-spec${buildQuery({ format })}`),
+
+    // ---- 画布编排（V3.1：管理面 JWT）----
+    listWorkflows: (opts: { keyword?: string; status?: number; pageNo: number; pageSize: number }) =>
+      client.adminJson<WorkflowPage>('GET', '/api/v1/admin/workflows' + buildQuery({
+        keyword: opts.keyword || undefined,
+        status: opts.status,
+        pageNo: opts.pageNo,
+        pageSize: opts.pageSize,
+      })),
+    workflowDetail: (workflowCode: string) =>
+      client.adminJson<WorkflowDetail>('GET',
+        `/api/v1/admin/workflows/${encodeURIComponent(workflowCode)}`),
+    createWorkflow: (workflowCode: string, payload: {
+      name: string; description?: string; graph?: WorkflowGraph }) =>
+      client.adminJson<WorkflowSummary>('POST',
+        `/api/v1/admin/workflows/${encodeURIComponent(workflowCode)}`, payload),
+    saveWorkflow: (workflowCode: string, payload: {
+      name?: string; description?: string; graph?: WorkflowGraph }) =>
+      client.adminJson<WorkflowSummary>('PUT',
+        `/api/v1/admin/workflows/${encodeURIComponent(workflowCode)}`, payload),
+    setWorkflowStatus: (workflowCode: string, status: 1 | 2) =>
+      client.adminJson<WorkflowSummary>('PUT',
+        `/api/v1/admin/workflows/${encodeURIComponent(workflowCode)}/status`, { status }),
+    deleteWorkflow: (workflowCode: string) =>
+      client.adminJson<void>('DELETE',
+        `/api/v1/admin/workflows/${encodeURIComponent(workflowCode)}`),
+    generateWorkflow: (requirement: string, alias?: string) =>
+      client.adminJson<{ graph: WorkflowGraph; note: string | null }>(
+        'POST', '/api/v1/admin/workflows/generate', { requirement, alias }),
+    runWorkflow: (workflowCode: string, payload: { instructions: string }) =>
+      client.adminJson<WorkflowRunView>('POST',
+        `/api/v1/admin/workflows/${encodeURIComponent(workflowCode)}/runs`, payload),
+    listWorkflowRuns: (workflowCode: string | undefined, pageNo: number, pageSize: number) =>
+      client.adminJson<WorkflowRunPage>('GET',
+        '/api/v1/admin/workflows/runs' + buildQuery({
+          workflowCode: workflowCode || undefined, pageNo, pageSize })),
+    workflowRun: (runId: string) =>
+      client.adminJson<WorkflowRunView>('GET',
+        `/api/v1/admin/workflows/runs/${encodeURIComponent(runId)}`),
+    cancelWorkflowRun: (runId: string) =>
+      client.adminJson<WorkflowRunView>('POST',
+        `/api/v1/admin/workflows/runs/${encodeURIComponent(runId)}/cancel`),
+
+    // ---- MCP 注册中心（V3.3）----
+    listMcpServers: (opts: { keyword?: string; status?: number; pageNo: number; pageSize: number }) =>
+      client.adminJson<McpServerRow[]>('GET', '/api/v1/admin/mcp-servers' + buildQuery({
+        keyword: opts.keyword || undefined, status: opts.status,
+        pageNo: opts.pageNo, pageSize: opts.pageSize,
+      })),
+    registerMcpServer: (serverCode: string, payload: {
+      name: string; description?: string; endpointOverride?: string
+      nacosServiceName?: string; authType?: string; authHeader?: string
+      authCredential?: string; tags?: string }) =>
+      client.adminJson<Record<string, unknown>>('POST',
+        `/api/v1/admin/mcp-servers/${encodeURIComponent(serverCode)}`, payload),
+    deleteMcpServer: (serverCode: string) =>
+      client.adminJson<void>('DELETE',
+        `/api/v1/admin/mcp-servers/${encodeURIComponent(serverCode)}`),
+    setMcpServerStatus: (serverCode: string, status: 0 | 1) =>
+      client.adminJson<void>('PUT',
+        `/api/v1/admin/mcp-servers/${encodeURIComponent(serverCode)}/status`, { status }),
+    refreshMcpServer: (serverCode: string) =>
+      client.adminJson<{ health: string; tools: number }>('POST',
+        `/api/v1/admin/mcp-servers/${encodeURIComponent(serverCode)}/refresh`),
+    mcpServerTools: (serverCode: string) =>
+      client.adminJson<McpToolRow[]>('GET',
+        `/api/v1/admin/mcp-servers/${encodeURIComponent(serverCode)}/tools`),
+    listToolGrants: (agentCode?: string) =>
+      client.adminJson<McpToolGrantRow[]>('GET',
+        '/api/v1/admin/mcp-servers/grants' + buildQuery({ agentCode: agentCode || undefined })),
+    grantTool: (payload: { tenantId: string; agentCode: string; version: string
+      serverCode: string; toolName: string }) =>
+      client.adminJson<McpToolGrantRow>('POST', '/api/v1/admin/mcp-servers/grants', payload),
+    revokeToolGrant: (grantId: number) =>
+      client.adminJson<void>('DELETE', `/api/v1/admin/mcp-servers/grants/${grantId}`),
+
+    // ---- 对话会话（V3.4）----
+    adminListAgentSessions: (opts: { agentCode?: string; tenantId?: string;
+      pageNo: number; pageSize: number }) =>
+      client.adminJson<AgentSessionRow[]>('GET', '/api/v1/admin/agents/sessions' + buildQuery({
+        agentCode: opts.agentCode || undefined,
+        tenantId: opts.tenantId || undefined,
+        pageNo: opts.pageNo, pageSize: opts.pageSize,
+      })),
+    adminAgentSessionMessages: (sessionId: string) =>
+      client.adminJson<AgentSessionMessageRow[]>('GET',
+        `/api/v1/admin/agents/sessions/${encodeURIComponent(sessionId)}/messages`),
+
+    // ---- 评测体系（V3.5）----
+    listEvalDatasets: (opts: { keyword?: string; pageNo: number; pageSize: number }) =>
+      client.adminJson<{ total: number; rows: EvalDatasetRow[] }>('GET',
+        '/api/v1/admin/evals/datasets' + buildQuery({
+          keyword: opts.keyword || undefined, pageNo: opts.pageNo, pageSize: opts.pageSize })),
+    saveEvalDataset: (datasetCode: string, payload: {
+      name: string; description?: string; targetAgentCode: string
+      judgeAlias?: string; passThreshold?: number; gateEnabled?: boolean
+      minPassRate?: number }) =>
+      client.adminJson<Record<string, unknown>>('POST',
+        `/api/v1/admin/evals/datasets/${encodeURIComponent(datasetCode)}`, payload),
+    deleteEvalDataset: (datasetCode: string) =>
+      client.adminJson<void>('DELETE',
+        `/api/v1/admin/evals/datasets/${encodeURIComponent(datasetCode)}`),
+    evalCases: (datasetCode: string) =>
+      client.adminJson<EvalCaseRow[]>('GET',
+        `/api/v1/admin/evals/datasets/${encodeURIComponent(datasetCode)}/cases`),
+    saveEvalCase: (datasetCode: string, caseId: number | undefined, payload: {
+      name: string; sortNo?: number; input: string; expected?: string
+      scoringType: string; enabled?: number }) =>
+      client.adminJson<Record<string, unknown>>(caseId ? 'PUT' : 'POST',
+        `/api/v1/admin/evals/datasets/${encodeURIComponent(datasetCode)}/cases`
+        + (caseId ? `/${caseId}` : ''), payload),
+    deleteEvalCase: (datasetCode: string, caseId: number) =>
+      client.adminJson<void>('DELETE',
+        `/api/v1/admin/evals/datasets/${encodeURIComponent(datasetCode)}/cases/${caseId}`),
+    startEvalRun: (datasetCode: string, payload: {
+      targetVersion?: string; concurrency?: number; timeoutMs?: number; judgeAlias?: string }) =>
+      client.adminJson<EvalRunRow>('POST',
+        `/api/v1/admin/evals/datasets/${encodeURIComponent(datasetCode)}/runs`, payload),
+    listEvalRuns: (datasetCode: string | undefined, targetAgentCode: string | undefined,
+                   pageNo: number, pageSize: number) =>
+      client.adminJson<{ total: number; rows: EvalRunRow[] }>('GET',
+        '/api/v1/admin/evals/runs' + buildQuery({
+          datasetCode: datasetCode || undefined,
+          targetAgentCode: targetAgentCode || undefined,
+          pageNo, pageSize })),
+    evalRunDetail: (runId: string) =>
+      client.adminJson<EvalRunRow>('GET',
+        `/api/v1/admin/evals/runs/${encodeURIComponent(runId)}`),
+    evalRunCases: (runId: string) =>
+      client.adminJson<EvalCaseResultRow[]>('GET',
+        `/api/v1/admin/evals/runs/${encodeURIComponent(runId)}/cases`),
+
+    // ---- 治理（V3.6：审计 + per-Agent 配额 + 熔断）----
+    listAuditLogs: (opts: { actor?: string; keyword?: string; result?: string;
+      pageNo: number; pageSize: number }) =>
+      client.adminJson<{ total: number; rows: AuditLogRow[]; droppedCount: number }>('GET',
+        '/api/v1/admin/audit-logs' + buildQuery({
+          actor: opts.actor || undefined,
+          keyword: opts.keyword || undefined,
+          result: opts.result || undefined,
+          pageNo: opts.pageNo, pageSize: opts.pageSize,
+        })),
+    listAgentQuotas: (agentCode?: string) =>
+      client.adminJson<AgentQuotaRow[]>('GET',
+        '/api/v1/admin/agents/quotas' + buildQuery({ agentCode: agentCode || undefined })),
+    upsertAgentQuota: (agentCode: string, payload: {
+      qps?: number; dailyLimit?: number; enabled: boolean; remark?: string }) =>
+      client.adminJson<AgentQuotaRow>('PUT',
+        `/api/v1/admin/agents/quotas/${encodeURIComponent(agentCode)}`, payload),
+    deleteAgentQuota: (agentCode: string) =>
+      client.adminJson<void>('DELETE',
+        `/api/v1/admin/agents/quotas/${encodeURIComponent(agentCode)}`),
+    circuitBreakers: () =>
+      client.adminJson<{ key: string; state: string; windowCount: number;
+        failureCount: number; failureRatePercent: number }[]>('GET',
+        '/api/v1/admin/metrics/circuit-breakers'),
+
+    // ---- 对话（开放面 HMAC；管理台试聊用）----
+    agentChat: (agentCode: string, payload: { sessionId?: string; message: string }) =>
+      client.signedJson<{ sessionId: string; reply: string; messageCount: number;
+        latencyMs: number }>('POST',
+        `/api/v1/agents/${encodeURIComponent(agentCode)}/chat`, payload),
+    agentChatSessions: (agentCode: string, pageNo: number, pageSize: number) =>
+      client.signedJson<AgentSessionRow[]>('GET',
+        `/api/v1/agents/${encodeURIComponent(agentCode)}/chat/sessions`
+        + buildQuery({ pageNo, pageSize })),
   }
 })()

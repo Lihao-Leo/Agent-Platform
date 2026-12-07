@@ -5,7 +5,8 @@ import type { ProLayoutProps } from '@ant-design/pro-components'
 import {
   AlertOutlined, ApiOutlined, AppstoreOutlined, BellOutlined, DatabaseOutlined,
   FundViewOutlined, KeyOutlined, LogoutOutlined, MonitorOutlined, MoonOutlined, PieChartOutlined,
-  SettingOutlined, SunOutlined, UserOutlined, WalletOutlined,
+  RobotOutlined, SettingOutlined, SunOutlined, UserOutlined, WalletOutlined, ClusterOutlined,
+  CommentOutlined, ExperimentOutlined, FileTextOutlined,
 } from '@ant-design/icons'
 import { Dropdown } from 'antd'
 import { clearSession, hasPerm, useAuthStore } from '../stores/auth'
@@ -23,6 +24,11 @@ const MENU_GROUPS: MenuGroup[] = [
       { path: '/', name: '总览', icon: <FundViewOutlined />, perm: 'metrics:read' },
       { path: '/executions', name: '执行监控', icon: <MonitorOutlined />, perm: 'execution:read' },
       { path: '/skills', name: 'Skill 管理', icon: <AppstoreOutlined />, perm: 'skill:read' },
+      { path: '/agents', name: 'Agent 管理', icon: <RobotOutlined />, perm: 'agent:read' },
+      { path: '/flows', name: '画布编排', icon: <ClusterOutlined />, perm: 'workflow:read' },
+      { path: '/mcp', name: 'MCP 注册中心', icon: <ApiOutlined />, perm: 'mcp:read' },
+      { path: '/agent-sessions', name: '会话记录', icon: <CommentOutlined />, perm: 'agent:read' },
+      { path: '/evals', name: '评测中心', icon: <ExperimentOutlined />, perm: 'eval:read' },
     ],
   },
   {
@@ -42,6 +48,7 @@ const MENU_GROUPS: MenuGroup[] = [
       { path: '/issues', name: '问题工单', icon: <AlertOutlined />, perm: 'issue:read' },
       { path: '/logs', name: '日志查询', icon: <FundViewOutlined />, perm: 'execution:read' },
       { path: '/sysconfig', name: '系统配置', icon: <SettingOutlined />, perm: 'sysconfig:read' },
+      { path: '/audit', name: '审计日志', icon: <FileTextOutlined />, perm: 'audit:read' },
     ],
   },
   {
@@ -93,7 +100,7 @@ export default function AdminLayout() {
       layout="mix"
       fixedHeader
       siderWidth={190}
-      title="SkillGate"
+      title="AgentGate"
       logo={
         <div
           style={{
@@ -103,7 +110,7 @@ export default function AdminLayout() {
             boxShadow: '0 4px 10px rgba(43,127,255,0.3)',
           }}
         >
-          S
+          A
         </div>
       }
       route={routeData}
@@ -111,7 +118,7 @@ export default function AdminLayout() {
       menuItemRender={(item, dom) => (item.path ? <Link to={item.path}>{dom}</Link> : dom)}
       headerContentRender={() => (
         <span style={{ color: 'var(--ant-color-text-tertiary)', fontSize: 13 }}>
-          Skill 统一接入与执行平台 · 管理后台
+          企业级智能体管理平台 · 管理后台
           <span
             style={{
               marginLeft: 10, background: 'var(--ant-color-success-bg, #e8f8ee)',

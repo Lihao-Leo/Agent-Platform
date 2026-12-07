@@ -96,7 +96,7 @@ export default function WallPage() {
     <div className="wall">
       <header className="wall-head">
         <div>
-          <h1>SkillGate · 执行监控大屏</h1>
+          <h1>AgentGate · 执行监控大屏</h1>
           <p>
             KPI + TOP{TOP_N} Skill 排行 + 最近 {PAGE_SIZE} 条任务 · 每 10 秒自动刷新
             {updated && <> · 更新于 {updated}</>}

@@ -68,9 +68,9 @@ export default function LoginPage() {
           >
             <ClusterOutlined />
           </span>
-          <b style={{ fontSize: 18 }}>SkillGate 管理后台</b>
+          <b style={{ fontSize: 18 }}>AgentGate 管理后台</b>
           <span style={{ color: 'var(--ant-color-text-tertiary)', fontSize: 12.5 }}>
-            Skill 统一接入与执行平台
+            企业级智能体管理平台
           </span>
         </div>
         <Form layout="vertical" onFinish={submit}>

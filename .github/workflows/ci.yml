@@ -7,7 +7,7 @@ on:
 
 jobs:
   gateway:
-    name: ai-gateway (Java)
+    name: skill-gateway (Java)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,7 +17,7 @@ jobs:
           java-version: "17"
           cache: maven
       - name: Test（local profile，零外部依赖）
-        working-directory: ai-gateway
+        working-directory: skill-gateway
         run: mvn -B test
 
   billing:
