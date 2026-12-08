@@ -5,7 +5,10 @@ import com.skill.platform.gateway.service.JsonCodec;
 import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+
+import java.util.Map;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -32,6 +35,21 @@ public class RemoteAgentInvoker {
     private final NacosAgentDiscovery discovery;
     private final ServiceCircuitBreakers breakers;
 
+    /**
+     * 平台调用身份（V3.8 信任边界）：配置后所有远程 Agent 调用自动带
+     * X-Platform-Token 头——Agent 侧 SDK（agentgate-sdk PlatformAuth）校验，
+     * 防止绕过平台治理（授权/配额/审计）直连 Agent。与运行侧遥测
+     * X-Agent-Token 同源共享密钥。
+     */
+    @Value("${skill-platform.remote-agent.internal-token:}")
+    private String internalToken;
+
+    /** 平台身份头（未配置共享密钥 = 本地/测试模式，不带头） */
+    private Map<String, String> callerHeaders() {
+        return internalToken == null || internalToken.isBlank()
+                ? null : Map.of("X-Platform-Token", internalToken);
+    }
+
     private final ExecutorService executor = Executors.newFixedThreadPool(8, (Runnable r) -> {
         Thread t = new Thread(r, "remote-agent-invoker-" + COUNTER.incrementAndGet());
         t.setDaemon(true);
@@ -50,7 +68,8 @@ public class RemoteAgentInvoker {
         executor.submit(() -> {
             try {
                 McpHttpClient.McpResult result = mcpHttpClient.callTool(
-                        target.endpoint(), target.tool(), instructions, context, target.timeoutMs());
+                        target.endpoint(), target.tool(), instructions, context,
+                        target.timeoutMs(), callerHeaders());
                 if (result.isError()) {
                     callback.accept(null, "Agent 返回错误: " + result.text());
                 } else {
@@ -77,7 +96,7 @@ public class RemoteAgentInvoker {
         try {
             JsonNode arguments = com.skill.platform.gateway.service.JsonCodec.tree(argumentsJson);
             McpHttpClient.McpResult result = mcpHttpClient.callToolRaw(target.endpoint(),
-                    target.tool(), arguments, timeoutMs, null);
+                    target.tool(), arguments, timeoutMs, callerHeaders());
             breakers.record(breakerKey, !result.isError() && result.text() != null);
             return result;
         } catch (com.skill.platform.gateway.common.BizException e) {

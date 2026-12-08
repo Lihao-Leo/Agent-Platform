@@ -2,6 +2,7 @@ package com.skill.platform.gateway.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.skill.platform.gateway.common.ApiResponse;
+import com.skill.platform.gateway.dal.entity.AgentIoLog;
 import com.skill.platform.gateway.dal.entity.ExecutionEvent;
 import com.skill.platform.gateway.dal.entity.SkillIoLog;
 import com.skill.platform.gateway.security.Permissions;
@@ -17,7 +18,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.LocalDateTime;
 
 /**
- * 日志查询（V2.3）双源：分发埋点（skill_io_log）+ 任务事件链（execution_event）。
+ * 日志查询（V2.3）三源：分发埋点（skill_io_log）+ 任务事件链（execution_event）
+ * + 远程 Agent 运行侧遥测（agent_io_log，V3.8）。
  */
 @RestController
 @RequestMapping("/api/v1/admin")
@@ -39,6 +41,21 @@ public class AdminLogController {
             @RequestParam(defaultValue = "1") int pageNo,
             @RequestParam(defaultValue = "20") int pageSize) {
         return ApiResponse.ok(logQueryService.ioLogPage(skillCode, status, from, to,
+                pageNo, pageSize));
+    }
+
+    /** 远程 Agent 运行侧遥测（Harness SDK 上报的工具级调用留痕，走 idx_agent_io_created）。 */
+    @GetMapping("/agent-io-logs")
+    public ApiResponse<Page<AgentIoLog>> agentIoLogs(
+            @RequestParam(required = false) String agentCode,
+            @RequestParam(required = false) String status,
+            @RequestParam(name = "from", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime from,
+            @RequestParam(name = "to", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime to,
+            @RequestParam(defaultValue = "1") int pageNo,
+            @RequestParam(defaultValue = "20") int pageSize) {
+        return ApiResponse.ok(logQueryService.agentIoLogPage(agentCode, status, from, to,
                 pageNo, pageSize));
     }
 

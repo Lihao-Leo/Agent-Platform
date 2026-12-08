@@ -3,8 +3,10 @@ package com.skill.platform.gateway.service;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.skill.platform.gateway.dal.entity.AgentIoLog;
 import com.skill.platform.gateway.dal.entity.ExecutionEvent;
 import com.skill.platform.gateway.dal.entity.SkillIoLog;
+import com.skill.platform.gateway.dal.mapper.AgentIoLogMapper;
 import com.skill.platform.gateway.dal.mapper.ExecutionEventMapper;
 import com.skill.platform.gateway.dal.mapper.SkillIoLogMapper;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +27,21 @@ public class LogQueryService {
 
     private final SkillIoLogMapper skillIoLogMapper;
     private final ExecutionEventMapper executionEventMapper;
+    private final AgentIoLogMapper agentIoLogMapper;
+
+    /** 远程 Agent 运行侧遥测分页（agent_code/状态/时间窗，走 idx_agent_io_created）。 */
+    public Page<AgentIoLog> agentIoLogPage(String agentCode, String status,
+                                           LocalDateTime from, LocalDateTime to,
+                                           int pageNo, int pageSize) {
+        QueryWrapper<AgentIoLog> wrapper = new QueryWrapper<>();
+        if (agentCode != null && !agentCode.isBlank()) wrapper.eq("agent_code", agentCode);
+        if (status != null && !status.isBlank()) wrapper.eq("status", status);
+        if (from != null) wrapper.ge("created_at", from);
+        if (to != null) wrapper.le("created_at", to);
+        wrapper.orderByDesc("created_at");
+        return agentIoLogMapper.selectPage(
+                new Page<>(Math.max(pageNo, 1), Math.min(Math.max(pageSize, 1), 100)), wrapper);
+    }
 
     /** 分发埋点日志分页（skill_code/状态/时间窗，走 idx_skill_created）。 */
     public Page<SkillIoLog> ioLogPage(String skillCode, String status,

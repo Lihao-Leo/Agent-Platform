@@ -1054,3 +1054,25 @@ INSERT INTO admin_role_permission (role_code, perm_code) VALUES
     ('SUPER_ADMIN', 'audit:read'),
     ('OPS', 'audit:read')
 ON DUPLICATE KEY UPDATE role_code = VALUES(role_code);
+
+-- ============================================================
+-- V3.8_1 增量（Harness SDK 运行侧遥测：Agent 内部工具级调用留痕）
+-- 平台只观测远程调用的输入输出（execution_event / workflow_node_run），
+-- Agent 内部的子调用 / 耗时 / 失败是盲区——由 SDK（agentgate-sdk
+-- TelemetryReporter）批量回传本表，补全执行侧审计（仅查询，无更新/删除）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS `agent_io_log` (
+    `id`            BIGINT       NOT NULL AUTO_INCREMENT COMMENT '自增主键',
+    `agent_code`    VARCHAR(128) NOT NULL COMMENT 'Agent 编码（上报方声明）',
+    `agent_version` VARCHAR(32)  NULL    COMMENT 'Agent 版本（上报方声明）',
+    `tool`          VARCHAR(128) NULL    COMMENT 'MCP 工具名',
+    `status`        VARCHAR(16)  NOT NULL COMMENT 'SUCCEEDED / FAILED',
+    `duration_ms`   BIGINT       NULL    COMMENT '工具执行耗时（毫秒）',
+    `error_message` VARCHAR(512) NULL    COMMENT '失败原因（截断）',
+    `caller_hint`   VARCHAR(128) NULL    COMMENT '调用来源（remote-mcp / chat / eval）',
+    `event_ts`      DATETIME(3)  NULL    COMMENT '事件发生时间（Agent 侧时钟，毫秒精度）',
+    `created_at`    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '入库时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_agent_io_created` (`agent_code`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='远程 Agent 运行侧遥测（Harness SDK 上报，仅查询）';

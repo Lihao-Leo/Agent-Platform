@@ -871,3 +871,21 @@ INSERT INTO admin_role_permission (role_code, perm_code) VALUES
     ('SUPER_ADMIN', 'audit:read'),
     ('OPS', 'audit:read')
 ON DUPLICATE KEY UPDATE role_code = VALUES(role_code);
+
+-- ============================================================
+-- V3.8_1 增量（Harness SDK 运行侧遥测：Agent 内部工具级调用留痕）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS agent_io_log (
+    id            BIGINT AUTO_INCREMENT PRIMARY KEY,
+    agent_code    VARCHAR(128) NOT NULL,
+    agent_version VARCHAR(32),
+    tool          VARCHAR(128),
+    status        VARCHAR(16) NOT NULL,
+    duration_ms   BIGINT,
+    error_message VARCHAR(512),
+    caller_hint   VARCHAR(128),
+    event_ts      DATETIME,
+    created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_agent_io_created ON agent_io_log (agent_code, created_at);

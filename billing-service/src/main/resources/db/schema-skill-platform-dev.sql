@@ -201,3 +201,22 @@ CREATE TABLE IF NOT EXISTS `skill_io_log` (
     PRIMARY KEY (`id`),
     KEY `idx_skill_created` (`skill_code`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='免费公开分发 Skill 的埋点日志';
+
+-- ============================================================
+-- V3.8_1 增量（Harness SDK 运行侧遥测：Agent 内部工具级调用留痕）
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS `agent_io_log` (
+    `id`            BIGINT       NOT NULL AUTO_INCREMENT COMMENT '自增主键',
+    `agent_code`    VARCHAR(128) NOT NULL COMMENT 'Agent 编码（上报方声明）',
+    `agent_version` VARCHAR(32)  NULL    COMMENT 'Agent 版本（上报方声明）',
+    `tool`          VARCHAR(128) NULL    COMMENT 'MCP 工具名',
+    `status`        VARCHAR(16)  NOT NULL COMMENT 'SUCCEEDED / FAILED',
+    `duration_ms`   BIGINT       NULL    COMMENT '工具执行耗时（毫秒）',
+    `error_message` VARCHAR(512) NULL    COMMENT '失败原因（截断）',
+    `caller_hint`   VARCHAR(128) NULL    COMMENT '调用来源（remote-mcp / chat / eval）',
+    `event_ts`      DATETIME(3)  NULL    COMMENT '事件发生时间（Agent 侧时钟，毫秒精度）',
+    `created_at`    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '入库时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_agent_io_created` (`agent_code`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='远程 Agent 运行侧遥测（Harness SDK 上报，仅查询）';

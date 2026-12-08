@@ -168,15 +168,41 @@ public class AgentService {
                         "SANDBOX 运行时必须绑定 Skill（bindSkillTenant/bindSkillCode）");
             }
         } else {
-            // REMOTE_MCP：Nacos 服务名或直连地址二选一（本地/测试可用 endpointOverride）
+            // REMOTE_MCP：Nacos 服务名或直连地址二选一（本地/测试可用 endpointOverride）；
+            // 托管部署（V3.8）可两者皆缺——服务名按约定自动补全（见下）
             boolean hasService = config.path("serviceName").asText(null) != null
                     && !config.path("serviceName").asText().isBlank();
             boolean hasOverride = config.path("endpointOverride").asText(null) != null
                     && !config.path("endpointOverride").asText().isBlank();
-            if (!hasService && !hasOverride) {
+            JsonNode deploymentCfg = config.path("deployment");
+            boolean managed = deploymentCfg.path("managed").asBoolean(false);
+            if (!hasService && !hasOverride && !managed) {
                 throw new BizException(ErrorCode.PARAM_INVALID,
                         "REMOTE_MCP 运行时需在 config 配置 serviceName（Nacos 服务名）"
                                 + "或 endpointOverride（直连地址）");
+            }
+            // 托管部署（V3.8）：平台代管 K8s 隔离运行——强制沙箱级标准
+            if (managed) {
+                String image = deploymentCfg.path("image").asText(null);
+                if (image == null || image.isBlank()) {
+                    throw new BizException(ErrorCode.PARAM_INVALID,
+                            "托管部署（deployment.managed=true）必须声明 deployment.image"
+                                    + "（业务自持镜像，平台按沙箱级标准生成隔离清单）");
+                }
+                if (hasOverride) {
+                    throw new BizException(ErrorCode.PARAM_INVALID,
+                            "托管部署强制走 Nacos serviceName 发现（平台隔离网络内直连地址不可达）"
+                                    + "——请移除 endpointOverride");
+                }
+                // 服务名缺省补全：约定 mcp-agent-{agentCode}（登记即固化，清单与发现同源）
+                if (!hasService) {
+                    ((com.fasterxml.jackson.databind.node.ObjectNode) config)
+                            .put("serviceName", "mcp-agent-" + agentCode);
+                    request = new AgentDtos.VersionRegisterRequest(request.version(),
+                            request.bindSkillTenant(), request.bindSkillCode(),
+                            request.bindSkillVersion(), runtimeType,
+                            JsonCodec.write(config), request.changelog(), request.capabilities());
+                }
             }
         }
         if (agentVersionMapper.selectCount(new LambdaQueryWrapper<AgentVersion>()

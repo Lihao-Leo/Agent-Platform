@@ -43,6 +43,7 @@ public class AdminAgentController {
     private final AgentService agentService;
     private final com.skill.platform.gateway.service.AgentChatService agentChatService;
     private final com.skill.platform.gateway.service.AgentQuotaService agentQuotaService;
+    private final com.skill.platform.gateway.remote.RemoteAgentDeployService remoteAgentDeployService;
 
     /** 会话观测列表（agent:read；全平台维度）。 */
     @GetMapping("/sessions")
@@ -84,6 +85,21 @@ public class AdminAgentController {
     public ApiResponse<AgentDetail> detail(@PathVariable String tenantId,
                                            @PathVariable String agentCode) {
         return ApiResponse.ok(agentService.detailForAdmin(tenantId, agentCode));
+    }
+
+    /**
+     * 托管部署清单（V3.8，agent:read）：REMOTE_MCP Agent 的 K8s 沙箱级隔离清单
+     * （Namespace/Deployment/Service/NetworkPolicy/ResourceQuota，加固与沙箱 Job 同级）。
+     * 查看动作经管理面审计拦截器留痕；运维 kubectl apply 或接 GitOps。
+     */
+    @GetMapping("/{tenantId}/{agentCode}/versions/{version}/deployment-manifest")
+    @RequirePermission(Permissions.AGENT_READ)
+    public ApiResponse<Map<String, String>> deploymentManifest(
+            @PathVariable String tenantId,
+            @PathVariable String agentCode,
+            @PathVariable String version) {
+        String yaml = remoteAgentDeployService.manifest(tenantId, agentCode, version);
+        return ApiResponse.ok(Map.of("yaml", yaml));
     }
 
     /** 登记 Agent 元数据（agent:register；operator=admin username）。 */

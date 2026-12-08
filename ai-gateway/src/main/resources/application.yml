@@ -75,6 +75,16 @@ skill-platform:
   billing:
     base-url: ${BILLING_BASE_URL:http://localhost:8081}
     internal-token: ${INTERNAL_TOKEN:dev-internal-token}
+  remote-agent:
+    nacos:
+      # REMOTE_MCP 运行时服务发现（业务 Agent 自注册，服务名 mcp-agent-{agentCode}）；
+      # 未配置时只能走 agent_version.config.endpointOverride 直连
+      server-addr: ${REMOTE_AGENT_NACOS_ADDR:}
+      namespace: ${REMOTE_AGENT_NACOS_NAMESPACE:}
+      group: ${REMOTE_AGENT_NACOS_GROUP:DEFAULT_GROUP}
+    # 平台↔Agent 双向共享密钥：调用自动带 X-Platform-Token（Agent 侧 SDK 验证信任边界），
+    # Agent 运行侧遥测以 X-Agent-Token 回传（agent_io_log）。未配置 = 本地/测试开放模式
+    internal-token: ${REMOTE_AGENT_INTERNAL_TOKEN:}
   mq:
     name-server: ${ROCKETMQ_NAMESRV:127.0.0.1:9876}
     producer-group: gateway_execute_group

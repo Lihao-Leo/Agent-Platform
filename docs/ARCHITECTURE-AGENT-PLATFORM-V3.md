@@ -129,6 +129,21 @@ REMOTE_MCP：受理（同步创建 RUNNING execution）→ Nacos 发现实例
 
 **运行时分派点**：`AgentExecuteService.execute()` 按 `ctx.runtimeType()` 路由；画布引擎 `submitAgent()` 同样按 runtimeType 分派。
 
+**业务侧接入：Harness SDK（`agentgate-sdk`，随业务仓库交付）**——业务 Agent 只写工具函数，SDK 统一承载 MCP 协议层、Nacos 注册与信任边界：
+- `McpServer`：JSON-RPC 2.0 / Streamable HTTP（协议 2025-06-18，无状态模式）的 initialize / tools/list / tools/call / ping 全协议处理，`@server.tool` 声明工具（入参 `{instructions, context}`，出参 text）；同步 handler 走线程池不阻塞事件循环
+- `NacosRegistrar`：自注册 `mcp-agent-{agentCode}`（group DEFAULT_GROUP）+ 心跳保活——Nacos 3.x 走 v3 admin API（serverIdentity 身份头，心跳=周期重注册幂等刷新存活），1.x/2.x 回退 v1 OpenAPI + beat；注册失败仅告警不阻断业务启动
+- `PlatformAuth`（V3.8 信任边界）：校验平台调用身份头 `X-Platform-Token`（共享密钥，常量时间比较）——防绕过平台治理（授权/配额/审计）直连 Agent；未配置密钥 = 本地开发模式放行
+- `TelemetryReporter`（V3.8 运行侧遥测）：工具级调用记录（工具/耗时/成败/错误）内存有界队列批量回传 `/api/v1/telemetry/agent-io` → `agent_io_log`；有界队列满丢最旧，上报失败仅计数——遥测永不阻塞业务
+- 平台侧对应配置：`skill-platform.remote-agent.nacos.server-addr`（默认空=仅 endpointOverride 直连）；`skill-platform.remote-agent.internal-token`（默认空=开放模式；配置后平台调用自动带身份头 + 遥测接收启用）；REMOTE\_MCP 版本 config 只填 serviceName 即可按服务名发现
+
+**边界原则**：治理的**执行权**留在平台（授权 403 / 三层配额 / 发布门禁 / 沙箱隔离——被治理者不能自证清白，收进 SDK 只会变成"建议"）；SDK 收的是治理的**信任边界与证据链**（是不是平台来的调用、Agent 内部发生了什么）。SANDBOX 运行时属平台执行基建，SDK 服务的是 REMOTE\_MCP 运行时。
+
+**托管部署（V3.8）——REMOTE_MCP 升级为 K8s 沙箱级隔离**：业务自持 Agent 由平台「运营代管」进 K8s——代码归属业务方，隔离与治理标准归平台：
+- 登记：`agent_version.config.deployment.managed=true` + `image`（必填）；强制走 Nacos serviceName 发现（endpointOverride 被登记校验拒绝）；服务名缺省按 `mcp-agent-{agentCode}` 约定自动补全
+- 清单：`GET /api/v1/admin/agents/{tenant}/{code}/versions/{v}/deployment-manifest`（agent:read，查看动作自动入审计）生成完整 K8s 清单——专用命名空间（PodSecurity enforce=restricted）+ Deployment（runAsNonRoot / readOnlyRootFilesystem / 禁提权 / drop ALL / seccomp RuntimeDefault / limits=requests / /health 探针）+ NetworkPolicy（入站仅平台网关命名空间，出站 DNS/Nacos/声明式 egressCidrs 白名单）+ ResourceQuota 资源硬顶
+- 密钥安全：共享密钥永不出现在清单明文——Secret 占位符由运维注入，平台密钥只存 K8s Secret
+- 与 SANDBOX 的加固标准完全一致（see skill-worker adapters/k8s.py）——两条运行时，一套隔离标准
+
 **关键语义**：
 - **绑定精确解析**：按 `(bind_skill_tenant, bind_skill_code)` 直查，不走 caller 两级回退——防 caller 租户同名 Skill 劫持
 - **配置契约**：`agent_version.config` JSON 按运行时解释——SANDBOX 存模型偏好 / 工具授权 / historyWindow；REMOTE\_MCP 存 serviceName / tool / endpointOverride / timeoutMs

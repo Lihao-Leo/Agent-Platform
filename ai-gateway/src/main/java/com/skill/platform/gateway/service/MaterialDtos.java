@@ -26,4 +26,15 @@ public final class MaterialDtos {
     public record TelemetryReport(String version, Object input, Object output,
                                   String status, Long durationMs, String callerHint) {
     }
+
+    /** Harness SDK 运行侧遥测（V3.8）：Agent 工具级调用批量上报 */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record AgentTelemetryReport(java.util.List<AgentIoEvent> events) {
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record AgentIoEvent(String agentCode, String agentVersion, String tool,
+                               String status, Long durationMs, String errorMessage,
+                               String callerHint, java.time.Instant ts) {
+    }
 }
